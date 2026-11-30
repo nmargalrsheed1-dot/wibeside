@@ -1,0 +1,428 @@
+@model AlBattanaUniversity.Models.StudentProject
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "تعديل المشروع";
+}
+
+<div class="project-form-page">
+
+    <div class="form-header">
+
+        <a asp-action="Index" class="back-link">
+            <span data-ar="→ العودة إلى المشاريع"
+                  data-en="→ Back to Projects">
+                → العودة إلى المشاريع
+            </span>
+        </a>
+
+        <h1 data-ar="تعديل المشروع"
+            data-en="Edit Project">
+            تعديل المشروع
+        </h1>
+
+        <p data-ar="يمكنك تحديث بيانات المشروع أو تغيير صورته."
+           data-en="You can update the project information or change its image.">
+            يمكنك تحديث بيانات المشروع أو تغيير صورته.
+        </p>
+
+    </div>
+
+    <div class="project-form-card">
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.ProjectID"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ProjectID" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-error"></div>
+
+            <div class="form-group">
+
+                <label asp-for="ProjectName"
+                       data-ar="اسم المشروع"
+                       data-en="Project Name">
+                    اسم المشروع
+                </label>
+
+                <input asp-for="ProjectName"
+                       placeholder="اسم المشروع"
+                       data-ar-placeholder="اسم المشروع"
+                       data-en-placeholder="Project Name" />
+
+                <span asp-validation-for="ProjectName"
+                      class="validation-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="Description"
+                       data-ar="وصف المشروع"
+                       data-en="Project Description">
+                    وصف المشروع
+                </label>
+
+                <textarea asp-for="Description"
+                          rows="5"
+                          placeholder="وصف المشروع"
+                          data-ar-placeholder="وصف المشروع"
+                          data-en-placeholder="Project Description"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="validation-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="StudentNames"
+                       data-ar="أسماء الطلاب المشاركين"
+                       data-en="Participating Students">
+                    أسماء الطلاب المشاركين
+                </label>
+
+                <textarea asp-for="StudentNames"
+                          rows="3"
+                          placeholder="أسماء الطلاب المشاركين"
+                          data-ar-placeholder="أسماء الطلاب المشاركين"
+                          data-en-placeholder="Participating Students"></textarea>
+
+                <span asp-validation-for="StudentNames"
+                      class="validation-error"></span>
+
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="current-image">
+
+                    <label data-ar="الصورة الحالية"
+                           data-en="Current Image">
+                        الصورة الحالية
+                    </label>
+
+                    <img src="@Model.ImagePath"
+                         alt="@Model.ProjectName" />
+
+                </div>
+            }
+
+            <div class="form-group">
+
+                <label data-ar="تغيير صورة المشروع"
+                       data-en="Change Project Image">
+                    تغيير صورة المشروع
+                </label>
+
+                <input type="file"
+                       name="imageFile"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <small data-ar="اتركي الحقل فارغاً للاحتفاظ بالصورة الحالية."
+                       data-en="Leave this field empty to keep the current image.">
+                    اتركي الحقل فارغاً للاحتفاظ بالصورة الحالية.
+                </small>
+
+                <small data-ar="الصيغ المسموحة: JPG, PNG, WEBP — الحد الأقصى 5 ميجابايت."
+                       data-en="Allowed formats: JPG, PNG, WEBP — Maximum size: 5 MB.">
+                    الصيغ المسموحة: JPG, PNG, WEBP — الحد الأقصى 5 ميجابايت.
+                </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="ProjectUrl"
+                       data-ar="رابط المشروع"
+                       data-en="Project URL">
+                    رابط المشروع
+                </label>
+
+                <input asp-for="ProjectUrl"
+                       type="url"
+                       placeholder="https://example.com"
+                       data-ar-placeholder="https://example.com"
+                       data-en-placeholder="https://example.com" />
+
+                <span asp-validation-for="ProjectUrl"
+                      class="validation-error"></span>
+
+            </div>
+
+            <div class="form-group checkbox-group">
+
+                <input asp-for="IsActive" />
+
+                <label asp-for="IsActive"
+                       data-ar="نشر المشروع للزوار"
+                       data-en="Publish Project for Visitors">
+                    نشر المشروع للزوار
+                </label>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit"
+                        class="save-btn"
+                        data-ar="حفظ التعديلات"
+                        data-en="Save Changes">
+                    حفظ التعديلات
+                </button>
+
+                <a asp-action="Index"
+                   class="cancel-btn"
+                   data-ar="إلغاء"
+                   data-en="Cancel">
+                    إلغاء
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+    .project-form-page {
+        background: var(--page-bg);
+        color: var(--text-color);
+        min-height: 75vh;
+        padding: 45px 18px 65px;
+    }
+
+    .form-header {
+        max-width: 800px;
+        margin: 0 auto 25px;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        margin-bottom: 22px;
+        font-size: 14px;
+    }
+
+    .back-link:hover {
+        opacity: .8;
+    }
+
+    .form-header h1 {
+        font-size: 29px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .form-header p {
+        color: var(--muted-color);
+        font-size: 14px;
+    }
+
+    .project-form-card {
+        max-width: 800px;
+        margin: auto;
+        padding: 30px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.07);
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label,
+    .current-image label {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 9px;
+    }
+
+    .form-group input:not([type="checkbox"]),
+    .form-group textarea {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--page-bg);
+        color: var(--text-color);
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #1685c5;
+        box-shadow: 0 0 0 3px rgba(22,133,197,.12);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        line-height: 1.8;
+    }
+
+    .form-group small {
+        display: block;
+        color: var(--muted-color);
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
+    .current-image {
+        margin-bottom: 22px;
+    }
+
+    .current-image img {
+        width: 180px;
+        height: 125px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        display: block;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .checkbox-group input {
+        width: 18px;
+        height: 18px;
+        accent-color: #1685c5;
+        cursor: pointer;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .validation-error {
+        display: block;
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .form-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .save-btn,
+    .cancel-btn {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: .3s;
+    }
+
+    .save-btn {
+        background: #1685c5;
+        color: white;
+    }
+
+    .save-btn:hover {
+        background: #08669f;
+        transform: translateY(-2px);
+    }
+
+    .cancel-btn {
+        background: var(--page-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+    }
+
+    .cancel-btn:hover {
+        opacity: .8;
+    }
+
+    @@media (max-width: 600px) {
+
+        .project-form-page {
+            padding: 35px 14px 50px;
+        }
+
+        .project-form-card {
+            padding: 20px 16px;
+        }
+
+        .form-header h1 {
+            font-size: 24px;
+        }
+
+        .form-buttons {
+            flex-direction: column;
+        }
+
+        .form-buttons button,
+        .form-buttons a {
+            text-align: center;
+        }
+
+        .current-image img {
+            width: 100%;
+            max-width: 250px;
+            height: 160px;
+        }
+
+    }
+
+</style>
+
+<script>
+
+    function updateProjectEditPlaceholders() {
+
+        const language =
+            document.documentElement.lang === "en" ? "en" : "ar";
+
+        document.querySelectorAll("[data-ar-placeholder][data-en-placeholder]")
+            .forEach(element => {
+
+                element.placeholder =
+                    language === "en"
+                        ? element.getAttribute("data-en-placeholder")
+                        : element.getAttribute("data-ar-placeholder");
+
+            });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        updateProjectEditPlaceholders();
+
+        const languageObserver = new MutationObserver(function () {
+            updateProjectEditPlaceholders();
+        });
+
+        languageObserver.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["lang"]
+        });
+
+    });
+
+</script>

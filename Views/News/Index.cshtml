@@ -1,0 +1,600 @@
+@model IEnumerable<AlBattanaUniversity.Models.NewsAndAnnouncement>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "الأخبار والإعلانات";
+
+    bool isAdmin =
+        User.Identity?.IsAuthenticated == true &&
+        User.IsInRole("Admin");
+}
+
+<section class="news-page">
+
+    <!-- Hero -->
+    <div class="news-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label"
+                  data-ar="جامعة البطانة"
+                  data-en="Al-Battana University">
+                جامعة البطانة
+            </span>
+
+            <h1 data-ar="الأخبار والإعلانات"
+                data-en="News & Announcements">
+                الأخبار والإعلانات
+            </h1>
+
+            <p data-ar="تابع أحدث أخبار كلية علوم الحاسوب وتقنية المعلومات وأنشطتها وفعالياتها وإعلاناتها الأكاديمية."
+               data-en="Follow the latest news, activities, events and academic announcements of the Faculty of Computer Science and Information Technology.">
+                تابع أحدث أخبار كلية علوم الحاسوب وتقنية المعلومات
+                وأنشطتها وفعالياتها وإعلاناتها الأكاديمية.
+            </p>
+
+            @if (isAdmin)
+            {
+                <a asp-action="Create"
+                   class="add-news-btn"
+                   data-ar="+ إضافة خبر أو إعلان"
+                   data-en="+ Add News or Announcement">
+                    + إضافة خبر أو إعلان
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- News Container -->
+    <div class="news-container">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span data-ar="ابقَ على اطلاع"
+                      data-en="Stay Updated">
+                    ابقَ على اطلاع
+                </span>
+
+                <h2 data-ar="آخر المستجدات"
+                    data-en="Latest Updates">
+                    آخر المستجدات
+                </h2>
+
+            </div>
+
+            <div class="news-count">
+
+                @Model.Count()
+
+                <span data-ar="منشور"
+                      data-en="Posts">
+                    منشور
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Success Message -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="success-message">
+                @TempData["Success"]
+            </div>
+        }
+
+
+        @if (Model.Any())
+        {
+            <div class="news-grid">
+
+                @foreach (var item in Model)
+                {
+                    <article class="news-card">
+
+                        <!-- Image -->
+                        @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                        {
+                            <div class="news-image">
+
+                                <img src="@item.ImagePath"
+                                     alt="@item.Title" />
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="news-image news-placeholder">
+
+                                <span>📰</span>
+
+                            </div>
+                        }
+
+
+                        <div class="news-body">
+
+                            <!-- News Type -->
+                            @if (item.NewsType == "إعلان")
+                            {
+                                <span class="news-type announcement"
+                                      data-ar="إعلان"
+                                      data-en="Announcement">
+                                    إعلان
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="news-type news"
+                                      data-ar="خبر"
+                                      data-en="News">
+                                    خبر
+                                </span>
+                            }
+
+
+                            <!-- Title -->
+                            <h3>@item.Title</h3>
+
+
+                            <!-- Content -->
+                            <p class="news-description">
+                                @item.Content
+                            </p>
+
+
+                            <!-- Date -->
+                            <div class="news-date">
+
+                                <span>📅</span>
+
+                                @((item.PublishedAt ?? item.CreatedAt).ToString("yyyy/MM/dd"))
+
+                            </div>
+
+
+                            <!-- Details -->
+                            <a asp-controller="News"
+                               asp-action="Details"
+                               asp-route-id="@item.NewsID"
+                               class="read-more-btn">
+
+                                <span data-ar="اقرأ التفاصيل"
+                                      data-en="Read More">
+                                    اقرأ التفاصيل
+                                </span>
+
+                                <span class="read-arrow">←</span>
+
+                            </a>
+
+
+                            <!-- Admin Actions -->
+                            @if (isAdmin)
+                            {
+                                <div class="admin-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.NewsID"
+                                       class="edit-btn"
+                                       data-ar="تعديل"
+                                       data-en="Edit">
+                                        تعديل
+                                    </a>
+
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@item.NewsID"
+                                          method="post"
+                                          onsubmit="return confirmNewsDelete();">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="delete-btn"
+                                                data-ar="حذف"
+                                                data-en="Delete">
+                                            حذف
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <!-- Empty State -->
+            <div class="empty-news">
+
+                <div>📰</div>
+
+                <h3 data-ar="لا توجد أخبار أو إعلانات حالياً"
+                    data-en="No News or Announcements Available">
+                    لا توجد أخبار أو إعلانات حالياً
+                </h3>
+
+                <p data-ar="سيتم نشر آخر المستجدات هنا قريباً."
+                   data-en="The latest updates will be published here soon.">
+                    سيتم نشر آخر المستجدات هنا قريباً.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+
+<style>
+
+    .news-page {
+        min-height: 100vh;
+        background: var(--page-bg);
+        color: var(--text-color);
+        padding-bottom: 60px;
+    }
+
+    /* Hero */
+
+    .news-hero {
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 65px 20px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(3, 6, 23, .96),
+                rgba(3, 27, 69, .88)
+            ),
+            url('/images/campus.jpg') center/cover;
+    }
+
+    .hero-content {
+        max-width: 750px;
+    }
+
+    .hero-label {
+        color: #66c5ff;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .news-hero h1 {
+        color: white;
+        font-size: clamp(30px, 5vw, 43px);
+        margin: 15px 0;
+        font-weight: 800;
+    }
+
+    .news-hero p {
+        color: #dce8f7;
+        line-height: 2;
+        font-size: 15px;
+    }
+
+    .add-news-btn {
+        display: inline-block;
+        margin-top: 18px;
+        padding: 12px 25px;
+        background: #1685c5;
+        color: white;
+        text-decoration: none;
+        border-radius: 9px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .add-news-btn:hover {
+        background: #0871ad;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+
+    /* Container */
+
+    .news-container {
+        max-width: 1150px;
+        margin: 45px auto;
+        padding: 0 22px;
+    }
+
+    .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .section-heading span {
+        color: #1685c5;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .section-heading h2 {
+        margin: 7px 0 0;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    .news-count {
+        color: var(--muted-color);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 9px 15px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+
+    /* News Grid */
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 23px;
+    }
+
+    .news-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 17px;
+        overflow: hidden;
+        transition: .3s;
+    }
+
+    .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+    }
+
+
+    /* Images */
+
+    .news-image {
+        height: 210px;
+        background: #eaf1fa;
+        overflow: hidden;
+    }
+
+    .news-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .4s;
+    }
+
+    .news-card:hover .news-image img {
+        transform: scale(1.04);
+    }
+
+    .news-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #031b45, #1685c5);
+    }
+
+    .news-placeholder span {
+        font-size: 55px;
+    }
+
+
+    /* News Body */
+
+    .news-body {
+        padding: 20px;
+    }
+
+    .news-type {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .news-type.news {
+        color: #1685c5;
+        background: rgba(22, 133, 197, .12);
+    }
+
+    .news-type.announcement {
+        color: #b7791f;
+        background: rgba(245, 158, 11, .13);
+    }
+
+    .news-body h3 {
+        font-size: 19px;
+        line-height: 1.7;
+        margin: 13px 0;
+        font-weight: 800;
+    }
+
+    .news-description {
+        color: var(--muted-color);
+        font-size: 14px;
+        line-height: 1.9;
+        white-space: pre-line;
+    }
+
+    .news-date {
+        color: var(--muted-color);
+        font-size: 12px;
+        margin-top: 18px;
+    }
+
+
+    /* Read More */
+
+    .read-more-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 17px;
+        padding: 10px 18px;
+        background: rgba(22, 133, 197, .12);
+        color: #1685c5;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .read-more-btn:hover {
+        background: #1685c5;
+        color: white;
+        transform: translateX(-3px);
+    }
+
+
+    /* Admin Actions */
+
+    .admin-actions {
+        display: flex;
+        gap: 10px;
+        border-top: 1px solid var(--border-color);
+        padding-top: 15px;
+        margin-top: 15px;
+    }
+
+    .admin-actions form {
+        margin: 0;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        display: inline-block;
+        padding: 8px 16px;
+        border: none;
+        border-radius: 7px;
+        text-decoration: none;
+        font-size: 13px;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .edit-btn {
+        background: #1685c5;
+        color: white;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+
+    /* Empty State */
+
+    .empty-news {
+        text-align: center;
+        padding: 65px 20px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 17px;
+    }
+
+    .empty-news div {
+        font-size: 55px;
+    }
+
+    .empty-news h3 {
+        margin: 15px 0;
+    }
+
+    .empty-news p {
+        color: var(--muted-color);
+    }
+
+
+    /* Success Message */
+
+    .success-message {
+        padding: 13px;
+        margin-bottom: 20px;
+        border-radius: 9px;
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+
+    /* Responsive */
+
+    @@media (max-width: 992px) {
+
+        .news-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+    @@media (max-width: 650px) {
+
+        .news-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .news-hero {
+            min-height: 260px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+        }
+
+        .news-image {
+            height: 220px;
+        }
+
+    }
+
+</style>
+
+
+<script>
+
+    // تأكيد حذف الخبر باللغة الحالية
+    function confirmNewsDelete() {
+
+        const language =
+            document.documentElement.lang === "en" ? "en" : "ar";
+
+        if (language === "en") {
+
+            return confirm(
+                "Are you sure you want to delete this post?"
+            );
+
+        }
+
+        return confirm(
+            "هل أنت متأكد من حذف هذا المنشور؟"
+        );
+
+    }
+
+</script>

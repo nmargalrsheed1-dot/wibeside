@@ -1,0 +1,165 @@
+
+@model IEnumerable<AlBattanaUniversity.Models.AdmissionContent>
+
+@{
+    ViewData["Title"] = "القبول والتسجيل";
+
+    var sections = new[]
+    {
+        "شروط القبول",
+        "الأوراق المطلوبة",
+        "إجراءات التسجيل",
+        "اللوائح الأكاديمية",
+        "مواعيد القبول والتسجيل"
+    };
+
+    var icons = new[]
+    {
+        "📋", "📁", "📝", "📚", "📅"
+    };
+}
+
+<div class="container py-5" dir="rtl">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold" style="color:#1685C5;">
+            القبول والتسجيل
+        </h1>
+
+        <p class="text-muted">
+            كل ما تحتاج معرفته حول القبول والتسجيل بالكلية
+        </p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="row g-4">
+
+        @for (int i = 0; i < sections.Length; i++)
+        {
+            var sectionName = sections[i];
+
+            var items = Model
+                .Where(x => x.SectionType == sectionName)
+                .ToList();
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100 shadow-sm border-0"
+                     style="border-radius:18px;">
+
+                    <div class="card-body p-4">
+
+                        <div class="text-center mb-3">
+
+                            <div style="font-size:42px;">
+                                @icons[i]
+                            </div>
+
+                            <h4 class="fw-bold mt-2"
+                                style="color:#031B45;">
+                                @sectionName
+                            </h4>
+
+                        </div>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admission"
+                               asp-action="Create"
+                               asp-route-sectionType="@sectionName"
+                               class="btn btn-primary w-100 mb-3">
+                                + إضافة محتوى
+                            </a>
+                        }
+
+                        @if (items.Any())
+                        {
+                            @foreach (var item in items)
+                            {
+                                <div class="p-3 mb-3"
+                                     style="background:#f4f7fb;border-radius:12px;">
+
+                                    <h6 class="fw-bold"
+                                        style="color:#031B45;">
+                                        @item.Title
+                                    </h6>
+
+                                    <p style="white-space:pre-line;color:#444;">
+                                        @item.Content
+                                    </p>
+
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <div class="d-flex gap-2 flex-wrap">
+
+                                            <a asp-controller="Admission"
+                                               asp-action="Edit"
+                                               asp-route-id="@item.AdmissionID"
+                                               class="btn btn-sm btn-outline-primary">
+                                                تعديل
+                                            </a>
+
+                                            <form asp-controller="Admission"
+                                                  asp-action="TogglePublish"
+                                                  asp-route-id="@item.AdmissionID"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-secondary">
+                                                    @(item.IsPublished ? "إخفاء" : "نشر")
+                                                </button>
+
+                                            </form>
+
+                                            <form asp-controller="Admission"
+                                                  asp-action="Delete"
+                                                  asp-route-id="@item.AdmissionID"
+                                                  method="post"
+                                                  onsubmit="return confirm('هل أنت متأكد من حذف هذا البند؟');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    حذف
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    }
+
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-muted text-center mb-0">
+                                لا توجد معلومات مضافة حالياً.
+                            </p>
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,1157 @@
+
+@model AlBattanaUniversity.ViewModels.StaffMemberFormViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>تعديل بيانات العضو - جامعة البطانة</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        :root {
+            --page-bg: #f4f7fc;
+            --card-bg: #ffffff;
+            --text-color: #183153;
+            --muted-color: #718096;
+            --border-color: #dce5f0;
+            --input-bg: #ffffff;
+            --input-text: #183153;
+            --hint-bg: #f8faff;
+            --accent: #1685c5;
+            --nav-bg: #031b45;
+            --error-bg: #fff0f0;
+        }
+
+        [data-theme="dark"] {
+            --page-bg: #071426;
+            --card-bg: #10233d;
+            --text-color: #e5efff;
+            --muted-color: #a9bad0;
+            --border-color: #29415e;
+            --input-bg: #0b1c32;
+            --input-text: #e5efff;
+            --hint-bg: #142a45;
+            --accent: #42a9e5;
+            --nav-bg: #031b45;
+            --error-bg: #3b2029;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--page-bg);
+            color: var(--text-color);
+            transition: background .3s, color .3s;
+        }
+
+        .navbar {
+            background: var(--nav-bg);
+            color: white;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .navbar-title {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .navbar-title span {
+            display: block;
+            font-size: 12px;
+            color: #b8cce9;
+            font-weight: 400;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-control {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,.1);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            transition: .3s;
+        }
+
+        .header-control:hover {
+            background: rgba(255,255,255,.22);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(23,55,94,.12);
+            border: 1px solid var(--border-color);
+            transition: background .3s, color .3s;
+        }
+
+        h1 {
+            color: var(--text-color);
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted-color);
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+            background: var(--input-bg);
+            color: var(--input-text);
+            transition: .3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(22,133,197,.1);
+        }
+
+        input[type="file"] {
+            background: var(--hint-bg);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--muted-color);
+        }
+
+        select option {
+            background: var(--input-bg);
+            color: var(--input-text);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted-color);
+            line-height: 1.9;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 13px;
+        }
+
+        .validation-summary {
+            color: #dc3545;
+            background: var(--error-bg);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .validation-summary:empty {
+            display: none;
+        }
+
+        .current-file {
+            background: var(--hint-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .current-file img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--border-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .current-file a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .current-file a:hover {
+            text-decoration: underline;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .save-btn, .back-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .save-btn {
+            background: #12518a;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #031b45;
+            transform: translateY(-2px);
+        }
+
+        .back-btn {
+            background: var(--hint-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .back-btn:hover {
+            background: var(--border-color);
+        }
+
+        @@media(max-width: 600px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar-title {
+                font-size: 17px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .save-btn, .back-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- شريط الصفحة -->
+    <nav class="navbar">
+
+        <div class="navbar-title">
+
+            <span style="font-size:20px;font-weight:800;color:white;"
+                  data-ar="جامعة البطانة"
+                  data-en="Al-Battana University">
+                جامعة البطانة
+            </span>
+
+            <span data-ar="كلية علوم الحاسوب وتقنية المعلومات"
+                  data-en="Faculty of Computer Science and Information Technology">
+                كلية علوم الحاسوب وتقنية المعلومات
+            </span>
+
+        </div>
+
+        <!-- أزرار اللغة والمظهر -->
+        <div class="header-controls">
+
+            <button type="button"
+                    class="header-control"
+                    onclick="toggleLanguage()"
+                    title="تغيير اللغة"
+                    aria-label="تغيير اللغة">
+
+                <i class="fas fa-language"></i>
+
+            </button>
+
+            <button type="button"
+                    class="header-control"
+                    id="themeToggle"
+                    onclick="toggleTheme()"
+                    title="تغيير المظهر"
+                    aria-label="تغيير المظهر">
+
+                <i class="fas fa-sun"></i>
+
+            </button>
+
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <div class="form-card">
+
+            <h1 data-ar="تعديل بيانات العضو"
+                data-en="Edit Member Information">
+                تعديل بيانات العضو
+            </h1>
+
+            <p class="subtitle"
+               data-ar="يمكنك تحديث بيانات العضو وملفاته الشخصية والمهنية"
+               data-en="You can update the member's personal and professional information and files">
+
+                يمكنك تحديث بيانات العضو وملفاته الشخصية والمهنية
+
+            </p>
+
+            <form asp-controller="Staff"
+                  asp-action="Edit"
+                  asp-route-id="@Model.MemberID"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="MemberID" />
+
+                <div asp-validation-summary="All"
+                     class="validation-summary"></div>
+
+                <div class="form-grid">
+
+                    <!-- الاسم الكامل -->
+                    <div class="field">
+
+                        <label asp-for="FullName"
+                               data-ar="الاسم الكامل *"
+                               data-en="Full Name *">
+                            الاسم الكامل *
+                        </label>
+
+                        <input asp-for="FullName" />
+
+                        <span asp-validation-for="FullName"
+                              class="error"></span>
+
+                    </div>
+
+                    <!-- الاسم الإنجليزي -->
+                    <div class="field">
+
+                        <label asp-for="EnglishName"
+                               data-ar="الاسم باللغة الإنجليزية"
+                               data-en="English Name">
+                            الاسم باللغة الإنجليزية
+                        </label>
+
+                        <input asp-for="EnglishName" />
+
+                    </div>
+
+                    <!-- الفئة -->
+                    <div class="field">
+
+                        <label asp-for="CategoryID"
+                               data-ar="فئة العضو *"
+                               data-en="Member Category *">
+                            فئة العضو *
+                        </label>
+
+                        <select asp-for="CategoryID"
+                                asp-items="ViewBag.Categories">
+
+                            <option value=""
+                                    data-ar="اختر الفئة"
+                                    data-en="Select Category">
+                                اختر الفئة
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="CategoryID"
+                              class="error"></span>
+
+                    </div>
+
+                    <!-- المسمى الوظيفي -->
+                    <div class="field">
+
+                        <label asp-for="JobTitle"
+                               data-ar="المسمى الوظيفي"
+                               data-en="Job Title">
+                            المسمى الوظيفي
+                        </label>
+
+                        <select asp-for="JobTitle" id="JobTitle">
+
+                            <option value=""
+                                    data-ar="اختر المسمى الوظيفي"
+                                    data-en="Select Job Title">
+                                اختر المسمى الوظيفي
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="JobTitle"
+                              class="error"></span>
+
+                    </div>
+
+                    <!-- حقول هيئة التدريس -->
+                    <div id="facultyFields"
+                         class="field full"
+                         style="display:none;">
+
+                        <div class="field">
+
+                            <label asp-for="Department"
+                                   data-ar="القسم"
+                                   data-en="Department">
+                                القسم
+                            </label>
+
+                            <select asp-for="Department"
+                                    id="Department">
+
+                                <option value=""
+                                        data-ar="اختر القسم"
+                                        data-en="Select Department">
+                                    اختر القسم
+                                </option>
+
+                                <option value="علوم الحاسوب"
+                                        data-ar="علوم الحاسوب"
+                                        data-en="Computer Science">
+                                    علوم الحاسوب
+                                </option>
+
+                                <option value="تقانه المعلومات"
+                                        data-ar="تقانة المعلومات"
+                                        data-en="Information Technology">
+                                    تقانة المعلومات
+                                </option>
+
+                                <option value="نظم معلومات"
+                                        data-ar="نظم معلومات"
+                                        data-en="Information Systems">
+                                    نظم معلومات
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label asp-for="Specialty"
+                                   data-ar="التخصص"
+                                   data-en="Specialty">
+                                التخصص
+                            </label>
+
+                            <select asp-for="Specialty"
+                                    id="Specialty">
+
+                                <option value=""
+                                        data-ar="اختر التخصص"
+                                        data-en="Select Specialty">
+                                    اختر التخصص
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- المؤهل العلمي -->
+                    <div id="employeeQualificationField"
+                         class="field full"
+                         style="display:none;">
+
+                        <label asp-for="EmployeeQualification"
+                               data-ar="المؤهل العلمي"
+                               data-en="Academic Qualification">
+                            المؤهل العلمي
+                        </label>
+
+                        <select asp-for="EmployeeQualification"
+                                id="EmployeeQualification">
+
+                            <option value=""
+                                    data-ar="اختر المؤهل"
+                                    data-en="Select Qualification">
+                                اختر المؤهل
+                            </option>
+
+                            <option value="بكالوريوس"
+                                    data-ar="بكالوريوس"
+                                    data-en="Bachelor's Degree">
+                                بكالوريوس
+                            </option>
+
+                            <option value="دبلوم"
+                                    data-ar="دبلوم"
+                                    data-en="Diploma">
+                                دبلوم
+                            </option>
+
+                        </select>
+
+                        <span class="hint"
+                              data-ar="اختاري المؤهل لعرض الدرجات المناسبة له."
+                              data-en="Select the qualification to display the appropriate grades.">
+
+                            اختاري المؤهل لعرض الدرجات المناسبة له.
+
+                        </span>
+
+                    </div>
+
+                    <!-- البريد الإلكتروني -->
+                    <div class="field full">
+
+                        <label asp-for="Email"
+                               data-ar="البريد الإلكتروني"
+                               data-en="Email Address">
+                            البريد الإلكتروني
+                        </label>
+
+                        <input asp-for="Email"
+                               type="email" />
+
+                        <span asp-validation-for="Email"
+                              class="error"></span>
+
+                    </div>
+
+                    <!-- النبذة -->
+                    <div class="field full">
+
+                        <label asp-for="Bio"
+                               data-ar="نبذة تعريفية"
+                               data-en="Biography">
+                            نبذة تعريفية
+                        </label>
+
+                        <textarea asp-for="Bio"></textarea>
+
+                    </div>
+
+                    <!-- الصورة الحالية -->
+                    <div class="field full">
+
+                        <label data-ar="الصورة الحالية"
+                               data-en="Current Photo">
+                            الصورة الحالية
+                        </label>
+
+                        @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
+                        {
+                            <div class="current-file">
+
+                                <img src="@Url.Content(Model.ExistingImagePath)"
+                                     alt="الصورة الحالية"
+                                     data-ar-alt="الصورة الحالية"
+                                     data-en-alt="Current Photo" />
+
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="hint"
+                               data-ar="لا توجد صورة حالية."
+                               data-en="There is no current photo.">
+                                لا توجد صورة حالية.
+                            </p>
+                        }
+
+                        <label asp-for="ImageFile"
+                               data-ar="اختيار صورة جديدة"
+                               data-en="Choose a New Photo">
+                            اختيار صورة جديدة
+                        </label>
+
+                        <input asp-for="ImageFile"
+                               type="file"
+                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                        <span class="hint"
+                              data-ar="JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت. اتركي الحقل فارغاً للاحتفاظ بالصورة الحالية."
+                              data-en="JPG, PNG or WEBP, maximum 5 MB. Leave this field empty to keep the current photo.">
+
+                            JPG أو PNG أو WEBP، بحد أقصى 5 ميجابايت.
+                            اتركي الحقل فارغاً للاحتفاظ بالصورة الحالية.
+
+                        </span>
+
+                    </div>
+
+                    <!-- السيرة الذاتية الحالية -->
+                    <div class="field full">
+
+                        <label data-ar="السيرة الذاتية الحالية"
+                               data-en="Current CV">
+                            السيرة الذاتية الحالية
+                        </label>
+
+                        @if (!string.IsNullOrEmpty(Model.ExistingCVPath))
+                        {
+                            <div class="current-file">
+
+                                <a href="@Url.Content(Model.ExistingCVPath)"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-ar="📄 عرض السيرة الذاتية الحالية"
+                                   data-en="📄 View Current CV">
+
+                                    📄 عرض السيرة الذاتية الحالية
+
+                                </a>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="hint"
+                               data-ar="لا توجد سيرة ذاتية حالية."
+                               data-en="There is no current CV.">
+                                لا توجد سيرة ذاتية حالية.
+                            </p>
+                        }
+
+                        <label asp-for="CVFile"
+                               data-ar="اختيار سيرة ذاتية جديدة"
+                               data-en="Choose a New CV">
+                            اختيار سيرة ذاتية جديدة
+                        </label>
+
+                        <input asp-for="CVFile"
+                               type="file"
+                               accept=".pdf,application/pdf" />
+
+                        <span class="hint"
+                              data-ar="PDF فقط، بحد أقصى 10 ميجابايت. اتركي الحقل فارغاً للاحتفاظ بالسيرة الحالية."
+                              data-en="PDF only, maximum 10 MB. Leave this field empty to keep the current CV.">
+
+                            PDF فقط، بحد أقصى 10 ميجابايت.
+                            اتركي الحقل فارغاً للاحتفاظ بالسيرة الحالية.
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- الأزرار -->
+                <div class="buttons">
+
+                    <button type="submit"
+                            class="save-btn"
+                            data-ar="حفظ التعديلات"
+                            data-en="Save Changes">
+
+                        حفظ التعديلات
+
+                    </button>
+
+                    <a href="/Staff"
+                       class="back-btn"
+                       data-ar="العودة"
+                       data-en="Back">
+
+                        العودة
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        // =====================================
+        // نظام اللغة والمظهر
+        // =====================================
+
+        function applyLanguage(language) {
+
+            language = language === "en" ? "en" : "ar";
+
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-ar][data-en]")
+                .forEach(function (element) {
+
+                    const translatedText =
+                        element.getAttribute(
+                            language === "ar" ? "data-ar" : "data-en"
+                        );
+
+                    if (translatedText !== null) {
+                        element.textContent = translatedText;
+                    }
+
+                });
+
+            document.querySelectorAll("[data-ar-alt][data-en-alt]")
+                .forEach(function (element) {
+
+                    element.alt =
+                        element.getAttribute(
+                            language === "ar" ? "data-ar-alt" : "data-en-alt"
+                        );
+
+                });
+
+            document.title =
+                language === "ar"
+                    ? "تعديل بيانات العضو - جامعة البطانة"
+                    : "Edit Member - Al-Battana University";
+
+            localStorage.setItem("siteLanguage", language);
+        }
+
+
+        function toggleLanguage() {
+
+            const currentLanguage =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            applyLanguage(
+                currentLanguage === "ar" ? "en" : "ar"
+            );
+        }
+
+
+        function applyTheme(theme) {
+
+            theme = theme === "light" ? "light" : "dark";
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            const themeIcon =
+                document.querySelector("#themeToggle i");
+
+            if (themeIcon) {
+
+                themeIcon.className =
+                    theme === "dark"
+                        ? "fas fa-sun"
+                        : "fas fa-moon";
+
+            }
+
+            localStorage.setItem("siteTheme", theme);
+        }
+
+
+        function toggleTheme() {
+
+            const currentTheme =
+                localStorage.getItem("siteTheme") || "dark";
+
+            applyTheme(
+                currentTheme === "dark" ? "light" : "dark"
+            );
+        }
+
+
+        // =====================================
+        // بيانات الوظائف والتخصصات
+        // =====================================
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // استعادة إعدادات الموقع
+            applyLanguage(
+                localStorage.getItem("siteLanguage") || "ar"
+            );
+
+            applyTheme(
+                localStorage.getItem("siteTheme") || "dark"
+            );
+
+            const category = document.getElementById("CategoryID");
+            const jobTitle = document.getElementById("JobTitle");
+            const department = document.getElementById("Department");
+            const specialty = document.getElementById("Specialty");
+
+            const facultyFields =
+                document.getElementById("facultyFields");
+
+            const qualificationField =
+                document.getElementById("employeeQualificationField");
+
+            const qualification =
+                document.getElementById("EmployeeQualification");
+
+
+            // القيم المحفوظة حاليًا في قاعدة البيانات
+            const savedJobTitle =
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.JobTitle ?? ""));
+
+            const savedDepartment =
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Department ?? ""));
+
+            const savedSpecialty =
+                @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Specialty ?? ""));
+
+
+            const jobs = {
+
+                "هيئة التدريس": [
+                    "أستاذ",
+                    "مساعد تدريس",
+                    "محاضر",
+                    "دكتور",
+                    "بروفسير"
+                ],
+
+                "العمال": Array.from(
+                    { length: 16 },
+                    (_, i) => "الدرجة " + (16 - i)
+                ),
+
+                "الموظفون": {
+
+                    "بكالوريوس": Array.from(
+                        { length: 9 },
+                        (_, i) => "الدرجة " + (9 - i)
+                    ),
+
+                    "دبلوم": Array.from(
+                        { length: 13 },
+                        (_, i) => "الدرجة " + (13 - i)
+                    )
+                },
+
+                "التقنيون": [
+                    "كبير تقنيين",
+                    "تقني",
+                    "مساعد تقني"
+                ]
+            };
+
+
+            const specialties = {
+
+                "علوم الحاسوب": [
+                    "ذكاء اصطناعي",
+                    "بناء الخوارزميات",
+                    "الأسس النظرية والرياضية",
+                    "الخوارزميات"
+                ],
+
+                "تقانه المعلومات": [
+                    "الأمن السيبراني",
+                    "شبكات",
+                    "الأنظمة التشغيلية"
+                ],
+
+                "نظم معلومات": [
+                    "تحليل وتصميم النظم",
+                    "تصميم قواعد البيانات",
+                    "نظم تخطيط الموارد"
+                ]
+            };
+
+
+            function addOptions(items) {
+
+                const language =
+                    localStorage.getItem("siteLanguage") || "ar";
+
+                items.forEach(function (item) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = item;
+
+                    // ترجمة أسماء الدرجات عند الحاجة
+                    if (language === "en" && item.startsWith("الدرجة ")) {
+                        option.textContent =
+                            "Grade " + item.replace("الدرجة ", "");
+                    } else {
+                        option.textContent = item;
+                    }
+
+                    jobTitle.appendChild(option);
+                });
+            }
+
+
+            function fillSpecialties(keepSavedValue = false) {
+
+                specialty.innerHTML =
+                    '<option value="">اختر التخصص</option>';
+
+                const selectedDepartment = department.value;
+
+                const items =
+                    specialties[selectedDepartment] || [];
+
+                items.forEach(function (item) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = item;
+
+                    option.textContent = item;
+
+                    specialty.appendChild(option);
+                });
+
+                if (keepSavedValue && savedSpecialty) {
+
+                    if (!items.includes(savedSpecialty)) {
+
+                        const option =
+                            document.createElement("option");
+
+                        option.value = savedSpecialty;
+                        option.textContent = savedSpecialty;
+
+                        specialty.appendChild(option);
+                    }
+
+                    specialty.value = savedSpecialty;
+                }
+            }
+
+
+            function fillJobs(initialLoad = false) {
+
+                const selectedCategory =
+                    category.options[category.selectedIndex]?.text.trim() || "";
+
+                jobTitle.innerHTML =
+                    '<option value="">اختر المسمى الوظيفي</option>';
+
+                facultyFields.style.display = "none";
+
+                qualificationField.style.display = "none";
+
+                jobTitle.disabled = false;
+
+
+                // هيئة التدريس
+                if (
+                    selectedCategory.includes("هيئة") ||
+                    selectedCategory.includes("هيئه")
+                ) {
+
+                    facultyFields.style.display = "grid";
+
+                    addOptions(jobs["هيئة التدريس"]);
+
+                    if (initialLoad) {
+
+                        department.value = savedDepartment;
+
+                        fillSpecialties(true);
+
+                    } else {
+
+                        department.value = "";
+
+                        fillSpecialties();
+                    }
+                }
+
+                // الموظفون
+                else if (selectedCategory.includes("موظف")) {
+
+                    qualificationField.style.display = "flex";
+
+                    if (qualification.value) {
+
+                        addOptions(
+                            jobs["الموظفون"][qualification.value]
+                        );
+                    }
+                }
+
+                // العمال
+                else if (selectedCategory.includes("عمال")) {
+
+                    addOptions(jobs["العمال"]);
+                }
+
+                // التقنيون
+                else if (selectedCategory.includes("تقني")) {
+
+                    addOptions(jobs["التقنيون"]);
+                }
+
+
+                // استعادة المسمى الوظيفي المحفوظ
+                if (initialLoad && savedJobTitle) {
+
+                    const exists =
+                        [...jobTitle.options].some(
+                            option => option.value === savedJobTitle
+                        );
+
+                    if (!exists) {
+
+                        const option =
+                            document.createElement("option");
+
+                        option.value = savedJobTitle;
+                        option.textContent = savedJobTitle;
+
+                        jobTitle.appendChild(option);
+                    }
+
+                    jobTitle.value = savedJobTitle;
+                }
+            }
+
+
+            // عند تغيير الفئة
+            category.addEventListener("change", function () {
+
+                qualification.value = "";
+
+                fillJobs(false);
+            });
+
+
+            // عند تغيير المؤهل العلمي
+            qualification.addEventListener("change", function () {
+
+                fillJobs(false);
+            });
+
+
+            // عند تغيير القسم
+            department.addEventListener("change", function () {
+
+                fillSpecialties(false);
+            });
+
+
+            // تحميل البيانات الحالية عند فتح صفحة التعديل
+            fillJobs(true);
+
+
+            // مزامنة الإعدادات عند تغييرها من صفحة أخرى
+            window.addEventListener("storage", function (event) {
+
+                if (event.key === "siteLanguage") {
+
+                    applyLanguage(event.newValue || "ar");
+
+                    fillJobs(true);
+                }
+
+                if (event.key === "siteTheme") {
+
+                    applyTheme(event.newValue || "dark");
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

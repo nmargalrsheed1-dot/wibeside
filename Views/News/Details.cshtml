@@ -1,0 +1,432 @@
+@model AlBattanaUniversity.Models.NewsAndAnnouncement
+
+@{
+    Layout = "_Layout";
+
+    ViewData["Title"] = Model.Title;
+
+    var additionalImages =
+        ViewBag.AdditionalImages as List<AlBattanaUniversity.Models.NewsImage>
+        ?? new List<AlBattanaUniversity.Models.NewsImage>();
+}
+
+<div class="news-details-page">
+
+    <div class="news-details-container">
+
+        <a asp-controller="News"
+           asp-action="Index"
+           class="back-to-news"
+           data-ar="← العودة إلى الأخبار والإعلانات"
+           data-en="← Back to News & Announcements">
+            ← العودة إلى الأخبار والإعلانات
+        </a>
+
+        <article class="news-article">
+
+            <div class="article-heading">
+
+                <span class="article-type"
+                      data-ar="@(Model.NewsType == "إعلان" ? "📢 إعلان" : "📰 خبر")"
+                      data-en="@(Model.NewsType == "إعلان" ? "📢 Announcement" : "📰 News")">
+                    @(Model.NewsType == "إعلان" ? "📢 إعلان" : "📰 خبر")
+                </span>
+
+                <h1>@Model.Title</h1>
+
+                <div class="article-date">
+                    📅 @((Model.PublishedAt ?? Model.CreatedAt).ToString("yyyy/MM/dd"))
+                </div>
+
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="cover-image-container">
+
+                    <img src="@Model.ImagePath"
+                         alt="@Model.Title"
+                         class="cover-image"
+                         onclick="openImage(this.src)" />
+
+                </div>
+            }
+
+            <div class="article-content">
+                @Model.Content
+            </div>
+
+            @if (additionalImages.Any())
+            {
+                <section class="additional-gallery">
+
+                    <div class="gallery-heading">
+
+                        <h2 data-ar="صور الخبر"
+                            data-en="News Photos">
+                            صور الخبر
+                        </h2>
+
+                        <p data-ar="مجموعة الصور المرفقة بهذا الخبر أو الإعلان"
+                           data-en="A collection of photos attached to this news or announcement">
+                            مجموعة الصور المرفقة بهذا الخبر أو الإعلان
+                        </p>
+
+                    </div>
+
+                    <div class="gallery-grid">
+
+                        @foreach (var image in additionalImages)
+                        {
+                            <div class="gallery-item">
+
+                                <img src="@image.ImagePath"
+                                     alt="@(Model.NewsType == "إعلان" ? "صورة من الإعلان" : "صورة من الخبر")"
+                                     onclick="openImage(this.src)" />
+
+                            </div>
+                        }
+
+                    </div>
+
+                </section>
+            }
+
+        </article>
+
+        <div class="back-bottom">
+
+            <a asp-controller="News"
+               asp-action="Index"
+               class="back-button"
+               data-ar="العودة إلى جميع الأخبار"
+               data-en="Back to All News">
+                العودة إلى جميع الأخبار
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- نافذة عرض الصور بالحجم الكامل -->
+
+<div id="imageModal"
+     class="image-modal"
+     onclick="closeImage()">
+
+    <button type="button"
+            class="close-modal"
+            onclick="closeImage()"
+            aria-label="Close"
+            data-ar="إغلاق"
+            data-en="Close">
+        ×
+    </button>
+
+    <img id="modalImage"
+         alt="عرض الصورة بالحجم الكامل"
+         data-ar-alt="عرض الصورة بالحجم الكامل"
+         data-en-alt="Full size image" />
+
+</div>
+
+
+<style>
+
+.news-details-page {
+    min-height: 80vh;
+    padding: 45px 18px;
+    background: var(--page-bg);
+    color: var(--text-color);
+    transition: background .3s ease, color .3s ease;
+}
+
+.news-details-container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.back-to-news {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #1685c5;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: color .3s ease;
+}
+
+.back-to-news:hover {
+    color: var(--gold);
+}
+
+.news-article {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    transition: background .3s ease, border-color .3s ease;
+}
+
+.article-heading {
+    margin-bottom: 25px;
+}
+
+.article-type {
+    display: inline-block;
+    background: rgba(22,133,197,.12);
+    color: #1685c5;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.article-heading h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.7;
+    margin: 17px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.article-date {
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+.cover-image-container {
+    margin: 25px 0;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.cover-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: transform .35s ease;
+}
+
+.cover-image:hover {
+    transform: scale(1.02);
+}
+
+.article-content {
+    font-size: 16px;
+    line-height: 2.2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    padding: 15px 0 30px;
+    color: var(--text-color);
+}
+
+.additional-gallery {
+    border-top: 1px solid var(--border-color);
+    padding-top: 28px;
+    margin-top: 15px;
+}
+
+.gallery-heading {
+    margin-bottom: 20px;
+}
+
+.gallery-heading h2 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 7px;
+    color: var(--text-color);
+}
+
+.gallery-heading p {
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    height: 210px;
+    background: var(--page-bg);
+    border: 1px solid var(--border-color);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform .35s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.06);
+}
+
+.back-bottom {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #1685c5;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.back-button:hover {
+    background: #0b6398;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* نافذة تكبير الصور */
+
+.image-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,.92);
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.image-modal.active {
+    display: flex;
+}
+
+.image-modal img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 18px;
+    left: 25px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 42px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.close-modal:hover {
+    color: #f1c40f;
+}
+
+
+/* الهواتف والأجهزة اللوحية */
+
+@@media (max-width: 768px) {
+
+    .news-details-page {
+        padding: 30px 12px;
+    }
+
+    .news-article {
+        padding: 20px 16px;
+    }
+
+    .article-heading h1 {
+        font-size: 23px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery-item {
+        height: 150px;
+    }
+
+    .article-content {
+        font-size: 14px;
+    }
+
+    .cover-image {
+        max-height: 320px;
+    }
+
+}
+
+@@media (max-width: 400px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 210px;
+    }
+
+    .article-heading h1 {
+        font-size: 20px;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+function openImage(src) {
+
+    const modal = document.getElementById("imageModal");
+    const image = document.getElementById("modalImage");
+
+    image.src = src;
+
+    modal.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function closeImage() {
+
+    const modal = document.getElementById("imageModal");
+    const image = document.getElementById("modalImage");
+
+    modal.classList.remove("active");
+
+    image.src = "";
+
+    document.body.style.overflow = "";
+
+}
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeImage();
+    }
+
+});
+
+</script>

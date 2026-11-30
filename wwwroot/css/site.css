@@ -1,0 +1,123 @@
+/* إعدادات الألوان العامة */
+
+:root {
+    --page-bg: #030617;
+    --header-bg: #030617;
+    --card-bg: #080d21;
+    --section-bg: #071126;
+    --text-color: #ffffff;
+    --muted-color: #a0aec5;
+    --border-color: rgba(255,255,255,.1);
+    --footer-bg: #020412;
+    --input-bg: #101a32;
+    --accent-color: #1685c5;
+}
+
+/* الوضع النهاري */
+
+html[data-theme="light"] {
+    --page-bg: #f3f6fb;
+    --header-bg: #ffffff;
+    --card-bg: #ffffff;
+    --section-bg: #eaf0f8;
+    --text-color: #17243b;
+    --muted-color: #64748b;
+    --border-color: rgba(15,35,70,.12);
+    --footer-bg: #e7edf6;
+    --input-bg: #ffffff;
+    --accent-color: #087bb8;
+}
+
+/* تطبيق الألوان على الموقع */
+
+html, body {
+    background-color: var(--page-bg) !important;
+    color: var(--text-color);
+    transition: background-color .3s ease, color .3s ease;
+}
+
+body {
+    margin: 0;
+}
+
+/* الخلفيات */
+
+section,
+.page-content {
+    color: var(--text-color);
+}
+
+html[data-theme="light"] section {
+    color: var(--text-color);
+}
+
+/* البطاقات */
+
+.card,
+.staff-card,
+.program-card,
+.project-card,
+.gallery-card,
+.news-card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+    transition: background-color .3s ease, color .3s ease;
+}
+
+/* النصوص */
+
+h1, h2, h3, h4, h5, h6,
+p, span, label {
+    transition: color .3s ease;
+}
+
+html[data-theme="light"] p,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] h5,
+html[data-theme="light"] h6 {
+    color: var(--text-color);
+}
+
+/* الروابط */
+
+a {
+    transition: color .3s ease;
+}
+
+/* حقول الإدخال */
+
+input,
+textarea,
+select {
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+/* الجداول */
+
+table {
+    color: var(--text-color);
+}
+
+th, td {
+    border-color: var(--border-color);
+}
+
+/* الفوتر */
+
+.site-footer {
+    background-color: var(--footer-bg);
+    color: var(--muted-color);
+}
+
+/* انتقال ناعم */
+
+* {
+    transition-property: background-color, border-color, color;
+    transition-duration: .2s;
+}

@@ -1,0 +1,510 @@
+@model IEnumerable<AlBattanaUniversity.Models.GalleryImage>
+
+@{
+    ViewData["Title"] = "معرض الصور";
+}
+
+<div class="gallery-page">
+
+    <section class="gallery-hero">
+        <div class="gallery-hero-content">
+
+            <span class="gallery-label"
+                  data-ar="ذاكرة الكلية وإبداعاتها"
+                  data-en="College Memories and Achievements">
+                ذاكرة الكلية وإبداعاتها
+            </span>
+
+            <h1 data-ar="معرض الصور" data-en="Photo Gallery">
+                معرض الصور
+            </h1>
+
+            <p data-ar="نوثق أجمل اللحظات والفعاليات والأنشطة في كلية علوم الحاسوب وتقنية المعلومات."
+               data-en="We document the most memorable moments, events, and activities at the Faculty of Computer Science and Information Technology.">
+                نوثق أجمل اللحظات والفعاليات والأنشطة
+                في كلية علوم الحاسوب وتقنية المعلومات.
+            </p>
+
+            @if (User.Identity?.IsAuthenticated == true &&
+                 User.IsInRole("Admin"))
+            {
+                <a asp-action="Create"
+                   class="add-image-btn"
+                   data-ar="＋ إضافة صورة جديدة"
+                   data-en="＋ Add New Image">
+                    ＋ إضافة صورة جديدة
+                </a>
+            }
+
+        </div>
+    </section>
+
+    <section class="gallery-container">
+
+        <div class="gallery-heading">
+            <div>
+                <h2 data-ar="لحظات من ذاكرة الكلية"
+                    data-en="Moments from College Memories">
+                    لحظات من ذاكرة الكلية
+                </h2>
+
+                <p data-ar="مجموعة من الصور والذكريات الجامعية"
+                   data-en="A collection of university photos and memories">
+                    مجموعة من الصور والذكريات الجامعية
+                </p>
+            </div>
+
+            <span class="gallery-count">
+                <span>@Model.Count()</span>
+                <span data-ar=" صورة" data-en=" Photos"> صورة</span>
+            </span>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="gallery-grid">
+
+                @foreach (var image in Model)
+                {
+                    <article class="gallery-card">
+
+                        <div class="gallery-image"
+                             onclick="openGalleryImage('@image.ImagePath')">
+
+                            <img src="@image.ImagePath"
+                                 alt="@image.ImageTitle"
+                                 loading="lazy" />
+
+                            <div class="gallery-overlay">
+                                <span>⌕</span>
+                            </div>
+                        </div>
+
+                        <div class="gallery-content">
+
+                            @* العنوان والوصف هنا من قاعدة البيانات،
+                               وستبقى قيمتهما بالعربية حتى نضيف الترجمة للبيانات *@
+
+                            <h3>@image.ImageTitle</h3>
+
+                            @if (!string.IsNullOrWhiteSpace(image.Description))
+                            {
+                                <p>@image.Description</p>
+                            }
+
+                            <div class="gallery-date">
+                                📅 @image.CreatedAt.ToString("yyyy/MM/dd")
+                            </div>
+
+                            @if (User.Identity?.IsAuthenticated == true &&
+                                 User.IsInRole("Admin"))
+                            {
+                                <div class="gallery-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@image.ImageID"
+                                       class="edit-image-btn"
+                                       data-ar="تعديل"
+                                       data-en="Edit">
+                                        تعديل
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@image.ImageID"
+                                          method="post"
+                                          onsubmit="return confirmGalleryDelete();">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="delete-image-btn"
+                                                data-ar="حذف"
+                                                data-en="Delete">
+                                            حذف
+                                        </button>
+                                    </form>
+
+                                </div>
+                            }
+
+                        </div>
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-gallery">
+
+                <div>📸</div>
+
+                <h3 data-ar="لا توجد صور في المعرض حالياً"
+                    data-en="No Images in the Gallery Yet">
+                    لا توجد صور في المعرض حالياً
+                </h3>
+
+                <p data-ar="ستظهر هنا صور وفعاليات الكلية قريباً."
+                   data-en="Photos and college events will appear here soon.">
+                    ستظهر هنا صور وفعاليات الكلية قريباً.
+                </p>
+
+            </div>
+        }
+
+    </section>
+</div>
+
+<!-- نافذة تكبير الصور -->
+<div id="galleryLightbox"
+     class="gallery-lightbox"
+     onclick="closeGalleryImage()">
+
+    <button type="button"
+            class="lightbox-close"
+            onclick="closeGalleryImage()">
+        ×
+    </button>
+
+    <img id="lightboxImage" src="" alt="صورة مكبرة" />
+</div>
+
+<style>
+
+    .gallery-page {
+        background: var(--page-bg);
+        color: var(--text-color);
+        min-height: 100vh;
+        padding-bottom: 65px;
+    }
+
+    .gallery-hero {
+        background:
+            linear-gradient(115deg, rgba(3,6,23,.97),
+            rgba(3,27,69,.91)),
+            url('/images/campus.jpg') center/cover;
+        padding: 85px 25px;
+        text-align: center;
+        color: white;
+        border-radius: 0 0 30px 30px;
+    }
+
+    .gallery-hero-content {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .gallery-label {
+        display: inline-block;
+        color: #7ecbff;
+        background: rgba(255,255,255,.10);
+        border: 1px solid rgba(255,255,255,.15);
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    .gallery-hero h1 {
+        font-size: 38px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .gallery-hero p {
+        color: #dce8f8;
+        line-height: 2;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .add-image-btn {
+        display: inline-block;
+        background: #1685c5;
+        color: white;
+        padding: 12px 23px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: .3s;
+    }
+
+    .add-image-btn:hover {
+        background: #08669f;
+        color: white;
+        transform: translateY(-3px);
+    }
+
+    .gallery-container {
+        max-width: 1200px;
+        margin: 55px auto 0;
+        padding: 0 22px;
+    }
+
+    .gallery-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 25px;
+        font-weight: 800;
+        color: var(--text-color);
+        margin-bottom: 7px;
+    }
+
+    .gallery-heading p {
+        color: var(--muted-color);
+        font-size: 14px;
+    }
+
+    .gallery-count {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 10px 17px;
+        border-radius: 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 23px;
+    }
+
+    .gallery-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 17px;
+        overflow: hidden;
+        transition: .3s;
+        min-width: 0;
+    }
+
+    .gallery-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,.13);
+    }
+
+    .gallery-image {
+        height: 235px;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        background: #0a1d3c;
+    }
+
+    .gallery-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: .4s;
+    }
+
+    .gallery-card:hover .gallery-image img {
+        transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(3,27,69,.35);
+        opacity: 0;
+        transition: .3s;
+    }
+
+    .gallery-image:hover .gallery-overlay {
+        opacity: 1;
+    }
+
+    .gallery-overlay span {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: white;
+        color: #031b45;
+        font-size: 30px;
+    }
+
+    .gallery-content {
+        padding: 19px;
+    }
+
+    .gallery-content h3 {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 9px;
+        color: var(--text-color);
+    }
+
+    .gallery-content > p {
+        color: var(--muted-color);
+        font-size: 13px;
+        line-height: 1.9;
+        margin-bottom: 12px;
+    }
+
+    .gallery-date {
+        color: var(--muted-color);
+        font-size: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .gallery-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+    }
+
+    .gallery-actions form {
+        margin: 0;
+    }
+
+    .gallery-actions a,
+    .gallery-actions button {
+        border: 0;
+        border-radius: 8px;
+        padding: 9px 14px;
+        font-size: 12px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .edit-image-btn {
+        background: #e8a928;
+        color: #172033;
+    }
+
+    .delete-image-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    .empty-gallery {
+        text-align: center;
+        padding: 65px 20px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+    }
+
+    .empty-gallery div {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .empty-gallery h3 {
+        color: var(--text-color);
+        margin-bottom: 12px;
+    }
+
+    .empty-gallery p {
+        color: var(--muted-color);
+        font-size: 14px;
+    }
+
+    .gallery-lightbox {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        background: rgba(0,0,0,.92);
+        align-items: center;
+        justify-content: center;
+        padding: 35px;
+    }
+
+    .gallery-lightbox img {
+        max-width: 95%;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 10px;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 18px;
+        left: 25px;
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 42px;
+        cursor: pointer;
+    }
+
+    @@media (max-width: 992px) {
+        .gallery-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 600px) {
+        .gallery-hero {
+            padding: 65px 18px;
+        }
+
+        .gallery-hero h1 {
+            font-size: 29px;
+        }
+
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .gallery-heading h2 {
+            font-size: 21px;
+        }
+
+        .gallery-container {
+            padding: 0 16px;
+        }
+
+        .gallery-image {
+            height: 220px;
+        }
+    }
+
+</style>
+
+<script>
+
+    function openGalleryImage(imagePath) {
+        document.getElementById("lightboxImage").src = imagePath;
+        document.getElementById("galleryLightbox").style.display = "flex";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeGalleryImage() {
+        document.getElementById("galleryLightbox").style.display = "none";
+        document.getElementById("lightboxImage").src = "";
+        document.body.style.overflow = "";
+    }
+
+    function confirmGalleryDelete() {
+        const language = localStorage.getItem("siteLanguage") || "ar";
+
+        if (language === "en") {
+            return confirm("Are you sure you want to delete this image?");
+        }
+
+        return confirm("هل أنت متأكدة من حذف الصورة؟");
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeGalleryImage();
+        }
+    });
+
+</script>

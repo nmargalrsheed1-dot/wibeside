@@ -1,0 +1,605 @@
+@model AlBattanaUniversity.Models.NewsAndAnnouncement
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "إضافة خبر أو إعلان";
+}
+
+<div class="news-form-page">
+
+    <div class="form-container">
+
+        <div class="form-heading">
+
+            <span data-ar="إدارة المحتوى"
+                  data-en="Content Management">
+                إدارة المحتوى
+            </span>
+
+            <h2 data-ar="إضافة خبر أو إعلان جديد"
+                data-en="Add a New News Article or Announcement">
+                إضافة خبر أو إعلان جديد
+            </h2>
+
+            <p data-ar="أدخلي البيانات التالية لإضافة محتوى جديد للموقع."
+               data-en="Enter the following information to add new content to the website.">
+                أدخلي البيانات التالية لإضافة محتوى جديد للموقع.
+            </p>
+
+        </div>
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All" class="validation-errors"></div>
+
+            <div class="form-group">
+
+                <label asp-for="Title"
+                       data-ar="عنوان الخبر أو الإعلان"
+                       data-en="News or Announcement Title">
+                    عنوان الخبر أو الإعلان
+                </label>
+
+                <input asp-for="Title"
+                       class="form-control"
+                       placeholder="اكتبي العنوان هنا..."
+                       data-ar-placeholder="اكتبي العنوان هنا..."
+                       data-en-placeholder="Enter the title here..." />
+
+                <span asp-validation-for="Title" class="field-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="NewsType"
+                       data-ar="نوع المحتوى"
+                       data-en="Content Type">
+                    نوع المحتوى
+                </label>
+
+                <select asp-for="NewsType" class="form-control">
+
+                    <option value="خبر"
+                            data-ar="خبر"
+                            data-en="News">
+                        خبر
+                    </option>
+
+                    <option value="إعلان"
+                            data-ar="إعلان"
+                            data-en="Announcement">
+                        إعلان
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="NewsType" class="field-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="Content"
+                       data-ar="تفاصيل الخبر أو الإعلان"
+                       data-en="News or Announcement Details">
+                    تفاصيل الخبر أو الإعلان
+                </label>
+
+                <textarea asp-for="Content"
+                          class="form-control content-input"
+                          rows="7"
+                          placeholder="اكتبي تفاصيل الخبر أو الإعلان هنا..."
+                          data-ar-placeholder="اكتبي تفاصيل الخبر أو الإعلان هنا..."
+                          data-en-placeholder="Enter the news or announcement details here..."></textarea>
+
+                <span asp-validation-for="Content" class="field-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="imageFile"
+                       data-ar="الصورة الرئيسية (اختيارية)"
+                       data-en="Main Image (Optional)">
+                    الصورة الرئيسية (اختيارية)
+                </label>
+
+                <input type="file"
+                       name="imageFile"
+                       id="imageFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <small data-ar="الصيغ المسموحة JPG و PNG و WEBP، بحد أقصى 5 ميجابايت."
+                       data-en="Allowed formats: JPG, PNG and WEBP. Maximum size: 5 MB.">
+                    الصيغ المسموحة JPG و PNG و WEBP، بحد أقصى 5 ميجابايت.
+                </small>
+
+                <div id="imagePreviewContainer" style="display:none;">
+
+                    <img id="imagePreview"
+                         alt="معاينة الصورة"
+                         data-ar-alt="معاينة الصورة"
+                         data-en-alt="Image Preview" />
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="additionalImages"
+                       data-ar="صور إضافية للخبر أو الإعلان"
+                       data-en="Additional News or Announcement Images">
+                    صور إضافية للخبر أو الإعلان
+                </label>
+
+                <input type="file"
+                       name="additionalImages"
+                       id="additionalImages"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       multiple />
+
+                <small data-ar="يمكنك اختيار أكثر من صورة. الصيغ المسموحة JPG و PNG و WEBP، بحد أقصى 5 ميجابايت لكل صورة."
+                       data-en="You can select multiple images. Allowed formats: JPG, PNG and WEBP, with a maximum of 5 MB per image.">
+                    يمكنك اختيار أكثر من صورة. الصيغ المسموحة JPG و PNG و WEBP،
+                    بحد أقصى 5 ميجابايت لكل صورة.
+                </small>
+
+                <div id="additionalImagesPreview"
+                     class="additional-images-preview">
+                </div>
+
+            </div>
+
+            <div class="publish-status">
+
+                <h3 data-ar="حالة الخبر أو الإعلان"
+                    data-en="News or Announcement Status">
+                    حالة الخبر أو الإعلان
+                </h3>
+
+                <p data-ar="اختاري كيف تريدين حفظ المحتوى:"
+                   data-en="Choose how you want to save the content:">
+                    اختاري كيف تريدين حفظ المحتوى:
+                </p>
+
+                <label class="status-option">
+
+                    <input type="radio"
+                           name="IsPublished"
+                           value="true"
+                           checked="@(Model == null || Model.IsPublished ? "checked" : null)" />
+
+                    <span class="status-content">
+
+                        <strong data-ar="🟢 نشر الآن"
+                                data-en="🟢 Publish Now">
+                            🟢 نشر الآن
+                        </strong>
+
+                        <small data-ar="سيظهر الخبر مباشرة للزوار في الموقع."
+                               data-en="The content will appear immediately to website visitors.">
+                            سيظهر الخبر مباشرة للزوار في الموقع.
+                        </small>
+
+                    </span>
+
+                </label>
+
+                <label class="status-option">
+
+                    <input type="radio"
+                           name="IsPublished"
+                           value="false"
+                           checked="@(Model != null && !Model.IsPublished ? "checked" : null)" />
+
+                    <span class="status-content">
+
+                        <strong data-ar="📝 حفظ كمسودة"
+                                data-en="📝 Save as Draft">
+                            📝 حفظ كمسودة
+                        </strong>
+
+                        <small data-ar="سيتم حفظ الخبر دون ظهوره للزوار، ويمكن نشره لاحقاً."
+                               data-en="The content will be saved without appearing to visitors and can be published later.">
+                            سيتم حفظ الخبر دون ظهوره للزوار،
+                            ويمكن نشره لاحقاً.
+                        </small>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="save-btn"
+                        data-ar="حفظ المحتوى"
+                        data-en="Save Content">
+                    حفظ المحتوى
+                </button>
+
+                <a asp-action="Index"
+                   class="cancel-btn"
+                   data-ar="إلغاء"
+                   data-en="Cancel">
+                    إلغاء
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<style>
+
+.news-form-page {
+    min-height: 75vh;
+    padding: 45px 18px;
+    background: var(--page-bg);
+    color: var(--text-color);
+    transition: background .3s ease, color .3s ease;
+}
+
+.form-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.07);
+    transition: background .3s ease, border-color .3s ease;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading span {
+    color: #1685c5;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.form-heading h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.form-heading p,
+.form-group small {
+    color: var(--muted-color);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    background: var(--page-bg);
+    color: var(--text-color);
+    outline: none;
+    font-family: inherit;
+    transition: .2s ease;
+}
+
+.form-control:focus {
+    border-color: #1685c5;
+    box-shadow: 0 0 0 3px rgba(22,133,197,.12);
+}
+
+.form-control option {
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+.content-input {
+    resize: vertical;
+    line-height: 1.9;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 8px;
+}
+
+.field-error,
+.validation-errors {
+    color: #dc3545;
+    font-size: 13px;
+}
+
+.validation-errors:empty {
+    display: none;
+}
+
+#imagePreviewContainer {
+    margin-top: 15px;
+}
+
+#imagePreview {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: var(--page-bg);
+}
+
+.publish-status {
+    margin: 25px 0;
+}
+
+.publish-status h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.publish-status > p {
+    color: var(--muted-color);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.status-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.status-option:hover {
+    border-color: #1685c5;
+    background: rgba(22,133,197,.05);
+}
+
+.status-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #1685c5;
+    flex-shrink: 0;
+}
+
+.status-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.status-content strong {
+    font-size: 14px;
+}
+
+.status-content small {
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.save-btn,
+.cancel-btn {
+    padding: 11px 24px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.save-btn {
+    background: #1685c5;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #0b6398;
+}
+
+.cancel-btn {
+    background: var(--page-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.cancel-btn:hover {
+    border-color: #1685c5;
+}
+
+.additional-images-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.additional-image-item {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 6px;
+    background: var(--page-bg);
+}
+
+.additional-image-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.additional-image-item span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted-color);
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+@@media (max-width: 600px) {
+
+    .news-form-page {
+        padding: 25px 12px;
+    }
+
+    .form-container {
+        padding: 22px 17px;
+    }
+
+    .form-heading h2 {
+        font-size: 21px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        text-align: center;
+    }
+
+}
+
+</style>
+
+
+<script>
+
+// تحديث النصوص التي تحتاج إلى ترجمة خاصة
+// مثل placeholders و alt
+
+function updateNewsFormLanguage() {
+
+    const language = document.documentElement.lang;
+
+    document.querySelectorAll("[data-ar-placeholder][data-en-placeholder]")
+        .forEach(function (element) {
+
+            element.placeholder =
+                language === "en"
+                    ? element.getAttribute("data-en-placeholder")
+                    : element.getAttribute("data-ar-placeholder");
+
+        });
+
+    document.querySelectorAll("[data-ar-alt][data-en-alt]")
+        .forEach(function (element) {
+
+            element.alt =
+                language === "en"
+                    ? element.getAttribute("data-en-alt")
+                    : element.getAttribute("data-ar-alt");
+
+        });
+
+}
+
+updateNewsFormLanguage();
+
+const languageObserver = new MutationObserver(function () {
+    updateNewsFormLanguage();
+});
+
+languageObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+});
+
+
+// معاينة الصورة الرئيسية
+
+document.getElementById("imageFile").addEventListener("change", function (event) {
+
+    const file = event.target.files[0];
+
+    const container = document.getElementById("imagePreviewContainer");
+    const preview = document.getElementById("imagePreview");
+
+    if (file) {
+
+        preview.src = URL.createObjectURL(file);
+        container.style.display = "block";
+
+    } else {
+
+        preview.removeAttribute("src");
+        container.style.display = "none";
+
+    }
+
+});
+
+
+// معاينة الصور الإضافية
+
+document.getElementById("additionalImages").addEventListener("change", function () {
+
+    const previewContainer = document.getElementById("additionalImagesPreview");
+
+    previewContainer.innerHTML = "";
+
+    const files = Array.from(this.files);
+
+    files.forEach(function (file) {
+
+        const item = document.createElement("div");
+        item.className = "additional-image-item";
+
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+
+        const name = document.createElement("span");
+        name.textContent = file.name;
+
+        item.appendChild(img);
+        item.appendChild(name);
+
+        previewContainer.appendChild(item);
+
+    });
+
+});
+
+</script>

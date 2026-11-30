@@ -1,0 +1,500 @@
+﻿
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+    (function () {
+        const theme = localStorage.getItem("siteTheme") || "dark";
+        const language = localStorage.getItem("siteLanguage") || "ar";
+
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("lang", language);
+        document.documentElement.setAttribute(
+            "dir",
+            language === "ar" ? "rtl" : "ltr"
+        );
+    })();
+</script>
+
+    <title>@ViewData["Title"] - جامعة البطانة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --page-bg: #030617;
+            --header-bg: rgba(3, 6, 23, .96);
+            --card-bg: #080d21;
+            --text-color: #ffffff;
+            --muted-color: #8d9bb5;
+            --border-color: rgba(255,255,255,.09);
+            --footer-bg: #020412;
+            --nav-text: #dce8fa;
+            --accent: #1685c5;
+        }
+
+        html[data-theme="light"] {
+            --page-bg: #f3f6fb;
+            --header-bg: rgba(255,255,255,.97);
+            --card-bg: #ffffff;
+            --text-color: #14213d;
+            --muted-color: #64748b;
+            --border-color: rgba(15, 35, 70, .12);
+            --footer-bg: #e8eef7;
+            --nav-text: #243653;
+            --accent: #087bb8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 125px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--page-bg);
+            color: var(--text-color);
+            direction: rtl;
+            transition: background .3s, color .3s;
+        }
+
+        html[dir="ltr"] body {
+            font-family: 'Roboto', sans-serif;
+            direction: ltr;
+        }
+
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(18px);
+            transition: background .3s;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            min-height: 105px;
+            margin: auto;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .brand img {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+            border-radius: 15px;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .brand-name {
+            font-size: 27px;
+            font-weight: 900;
+        }
+
+        .brand-subtitle {
+            color: var(--muted-color);
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn {
+            min-width: 48px;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .control-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .settings-btn {
+            font-size: 23px;
+        }
+
+        .menu-toggle {
+            width: 55px;
+            height: 55px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        .main-nav {
+            display: none;
+            background: var(--card-bg);
+            padding: 15px 30px 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .main-nav.open {
+            display: block;
+        }
+
+        .nav-links {
+            max-width: 1350px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .nav-links a {
+            color: var(--nav-text);
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            background: #102b68;
+            color: #62c9ff;
+        }
+
+        .page-content {
+            min-height: 75vh;
+        }
+
+        .site-footer {
+            margin-top: 70px;
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--muted-color);
+            background: var(--footer-bg);
+            border-top: 1px solid var(--border-color);
+            transition: .3s;
+        }
+
+        html[data-theme="light"] .page-content {
+            color: var(--text-color);
+        }
+
+        @@media (max-width: 700px) {
+            .header-inner {
+                min-height: 90px;
+                padding: 12px 15px;
+                gap: 8px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand img {
+                width: 52px;
+                height: 52px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+            .control-btn {
+                min-width: 38px;
+                height: 40px;
+                padding: 0 7px;
+                font-size: 12px;
+            }
+
+            .settings-btn {
+                font-size: 20px;
+            }
+
+            .menu-toggle {
+                width: 42px;
+                height: 42px;
+                font-size: 22px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .nav-links a {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <div class="header-inner">
+
+            <a asp-controller="Home" asp-action="Index" class="brand">
+
+                <img src="~/images/college-logo.jpg"
+                     alt="Al-Battana University Logo" />
+
+                <div>
+                    <div class="brand-name"
+                         data-ar="جامعة البطانة"
+                         data-en="Al-Battana University">
+                        جامعة البطانة
+                    </div>
+
+                    <div class="brand-subtitle"
+                         data-ar="كلية علوم الحاسوب وتقنية المعلومات"
+                         data-en="Faculty of Computer Science and IT">
+                        كلية علوم الحاسوب وتقنية المعلومات
+                    </div>
+                </div>
+
+            </a>
+
+            <div class="header-actions">
+
+                <button class="control-btn"
+                        type="button"
+                        id="languageToggle"
+                        onclick="toggleLanguage()">
+                    English
+                </button>
+
+                <button class="control-btn"
+                        type="button"
+                        id="themeToggle"
+                        onclick="toggleTheme()"
+                        aria-label="تغيير الوضع">
+                    🌙
+                </button>
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin"
+                       asp-action="Dashboard"
+                       class="control-btn settings-btn"
+                       title="لوحة الإدارة"
+                       aria-label="لوحة الإدارة">
+                        ⚙️
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Admin"
+                       asp-action="Login"
+                       class="control-btn settings-btn"
+                       title="دخول المدير"
+                       aria-label="دخول المدير">
+                        ⚙️
+                    </a>
+                }
+
+                <button class="menu-toggle"
+                        type="button"
+                        onclick="toggleMenu()"
+                        aria-label="فتح وإغلاق القائمة"
+                        aria-expanded="false"
+                        id="menuToggle">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+
+        <nav class="main-nav" id="mainNav">
+
+            <div class="nav-links">
+
+                <a href="/#home" onclick="closeMenu()"
+                   data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+
+                <a href="/#about" onclick="closeMenu()"
+                   data-ar="عن الكلية" data-en="About">عن الكلية</a>
+
+                <a href="/#programs" onclick="closeMenu()"
+                   data-ar="البرامج الأكاديمية" data-en="Academic Programs">البرامج الأكاديمية</a>
+
+                <a asp-controller="Staff" asp-action="Index" onclick="closeMenu()"
+                   data-ar="الكوادر" data-en="Staff">الكوادر</a>
+
+                <a asp-controller="News" asp-action="Index"
+                   onclick="closeMenu()"
+                   data-ar="الأخبار والإعلانات"
+                   data-en="News & Announcements">
+                    الأخبار والإعلانات
+                </a>
+
+                <a href="/#admission" onclick="closeMenu()"
+                   data-ar="القبول والتسجيل" data-en="Admission">القبول والتسجيل</a>
+
+                <a asp-controller="StudentProjects" asp-action="Index" onclick="closeMenu()"
+                   data-ar="مشاريع الطلاب" data-en="Student Projects">مشاريع الطلاب</a>
+
+                <a asp-controller="Gallery" asp-action="Index" onclick="closeMenu()"
+                   data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+
+                <a href="/#contact" onclick="closeMenu()"
+                   data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="page-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+
+        <p data-ar="جامعة البطانة - كلية علوم الحاسوب وتقنية المعلومات"
+           data-en="Al-Battana University - Faculty of Computer Science and Information Technology">
+            جامعة البطانة - كلية علوم الحاسوب وتقنية المعلومات
+        </p>
+
+        <p data-ar="جميع الحقوق محفوظة © 2026"
+           data-en="All Rights Reserved © 2026">
+            جميع الحقوق محفوظة © 2026
+        </p>
+
+    </footer>
+
+    <script>
+
+        // القائمة
+        function toggleMenu() {
+            const menu = document.getElementById("mainNav");
+            const button = document.getElementById("menuToggle");
+
+            menu.classList.toggle("open");
+
+            button.setAttribute(
+                "aria-expanded",
+                menu.classList.contains("open")
+            );
+        }
+
+        function closeMenu() {
+            const menu = document.getElementById("mainNav");
+            const button = document.getElementById("menuToggle");
+
+            menu.classList.remove("open");
+            button.setAttribute("aria-expanded", "false");
+        }
+
+        // الوضع الليلي والنهاري
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+
+            localStorage.setItem("siteTheme", theme);
+
+            document.getElementById("themeToggle").textContent =
+                theme === "dark" ? "🌙" : "☀️";
+        }
+
+        function toggleTheme() {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            applyTheme(currentTheme === "dark" ? "light" : "dark");
+        }
+
+        // اللغة العربية والإنجليزية
+        function applyLanguage(language) {
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+                element.textContent =
+                    language === "ar"
+                        ? element.getAttribute("data-ar")
+                        : element.getAttribute("data-en");
+            });
+
+            document.getElementById("languageToggle").textContent =
+                language === "ar" ? "English" : "العربية";
+
+            localStorage.setItem("siteLanguage", language);
+        }
+
+        function toggleLanguage() {
+            const currentLanguage =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            applyLanguage(currentLanguage === "ar" ? "en" : "ar");
+        }
+
+        // استعادة اختيارات الزائر عند فتح أي صفحة
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const savedTheme =
+                localStorage.getItem("siteTheme") || "dark";
+
+            const savedLanguage =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            applyTheme(savedTheme);
+            applyLanguage(savedLanguage);
+
+        });
+
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

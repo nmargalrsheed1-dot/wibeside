@@ -1,0 +1,983 @@
+﻿@{
+    Layout = null;
+    ViewData["Title"] = "كلية علوم الحاسوب وتقانة المعلومات";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>كلية علوم الحاسوب وتقانة المعلومات | جامعة البطانة</title>
+
+    <script>
+        (function () {
+            const language = localStorage.getItem("siteLanguage") || "ar";
+            const theme = localStorage.getItem("siteTheme") || "dark";
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            direction: inherit;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            color: #26364b;
+            background: #fff;
+            transition: background .3s, color .3s;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #031b45;
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,.12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .brand-text h2 {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .brand-text span {
+            display: block;
+            color: #a9cce9;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #e4edf8;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #62c4ff;
+        }
+
+        .nav-contact {
+            background: #1685c5;
+            padding: 11px 19px;
+            border-radius: 8px;
+            color: white !important;
+        }
+
+        .settings-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .settings-btn {
+            border: 1px solid rgba(255,255,255,.35);
+            background: rgba(255,255,255,.1);
+            color: white;
+            padding: 9px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: .3s;
+            white-space: nowrap;
+        }
+
+        .settings-btn:hover {
+            background: #1685c5;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 610px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            padding: 85px 22px;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(3,27,69,.88),
+                    rgba(3,27,69,.72)
+                ),
+                url('/images/campus.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 50%;
+            left: -150px;
+            top: -170px;
+        }
+
+        .hero-inner {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 20px;
+            border: 1px solid rgba(255,255,255,.3);
+            background: rgba(255,255,255,.12);
+            border-radius: 30px;
+            color: #d7edff;
+            margin-bottom: 25px;
+            font-size: 14px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.55;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #62c4ff;
+        }
+
+        .hero p {
+            color: #e0ecf8;
+            font-size: 17px;
+            line-height: 2.1;
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background: #1685c5;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .main-btn:hover {
+            background: #36a6e7;
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.2);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            margin-inline-start: 10px;
+            padding: 14px 25px;
+            color: white;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .secondary-btn:hover {
+            background: white;
+            color: #031b45;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 85px 22px;
+        }
+
+        .container-custom {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-heading small {
+            color: #1685c5;
+            font-weight: 700;
+        }
+
+        .section-heading h2 {
+            color: #031b45;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #718096;
+            line-height: 1.9;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background: #f5f8fc;
+        }
+
+        .about-box {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            padding: 38px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e6edf5;
+            box-shadow: 0 10px 35px rgba(3,27,69,.05);
+        }
+
+        .about-box p {
+            line-height: 2.3;
+            color: #53647a;
+            font-size: 16px;
+        }
+
+        /* PROGRAMS */
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .program-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 1px solid #e7edf5;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(3,27,69,.05);
+            transition: .35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::before {
+            content: "";
+            position: absolute;
+            height: 4px;
+            background: #1685c5;
+            top: 0;
+            right: 0;
+            left: 0;
+            transform: scaleX(0);
+            transition: .35s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 18px 40px rgba(3,27,69,.12);
+        }
+
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eaf4fc;
+            border-radius: 20px;
+            font-size: 34px;
+        }
+
+        .program-card h3 {
+            color: #031b45;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .program-card p {
+            color: #718096;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        /* FEATURES */
+
+        .features-section {
+            background: #f5f8fc;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid #e8eef5;
+            transition: .3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(3,27,69,.08);
+        }
+
+        .feature-item h3 {
+            color: #031b45;
+            font-size: 17px;
+            font-weight: 800;
+            margin: 12px 0;
+        }
+
+        .feature-item p {
+            color: #718096;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            font-size: 29px;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            text-align: center;
+            color: white;
+            background: linear-gradient(120deg, #031b45, #07558a);
+        }
+
+        .contact-section h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .contact-section p {
+            color: #d5e6f8;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .contact-section .main-btn {
+            background: white;
+            color: #031b45;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #02132f;
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .footer img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            color: #c4d5e8;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        .footer small {
+            color: #91a9c4;
+        }
+
+        /* DARK THEME */
+
+        html[data-theme="dark"] body {
+            background: #071426;
+            color: #e5edf7;
+        }
+
+        html[data-theme="dark"] .about-section,
+        html[data-theme="dark"] .features-section {
+            background: #0b1b30;
+        }
+
+        html[data-theme="dark"] .about-box,
+        html[data-theme="dark"] .program-card,
+        html[data-theme="dark"] .feature-item {
+            background: #122640;
+            border-color: #263d59;
+        }
+
+        html[data-theme="dark"] .section-heading h2,
+        html[data-theme="dark"] .program-card h3,
+        html[data-theme="dark"] .feature-item h3 {
+            color: #eaf4ff;
+        }
+
+        html[data-theme="dark"] .section-heading p,
+        html[data-theme="dark"] .about-box p,
+        html[data-theme="dark"] .program-card p,
+        html[data-theme="dark"] .feature-item p {
+            color: #b5c5d8;
+        }
+
+        html[data-theme="dark"] .program-icon {
+            background: #1c3857;
+        }
+
+        /* LIGHT THEME */
+
+        html[data-theme="light"] body {
+            background: #ffffff;
+            color: #26364b;
+        }
+
+        html[data-theme="light"] .about-section,
+        html[data-theme="light"] .features-section {
+            background: #f5f8fc;
+        }
+
+        /* RESPONSIVE */
+
+        @@media (max-width: 1050px) {
+            .nav-container {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @@media (max-width: 850px) {
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .program-grid,
+            .feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @@media (max-width: 650px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 540px;
+                padding: 65px 20px;
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .secondary-btn {
+                margin: 12px 0 0;
+            }
+
+            .section {
+                padding: 60px 18px;
+            }
+
+            .section-heading h2 {
+                font-size: 26px;
+            }
+
+            .program-grid,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-box {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#home" class="brand">
+                <img src="@Url.Content("~/images/college-logo.jpg")"
+                     alt="University Logo" />
+
+                <div class="brand-text">
+                    <h2 data-ar="جامعة البطانة"
+                        data-en="Al-Battana University">
+                        جامعة البطانة
+                    </h2>
+
+                    <span data-ar="كلية علوم الحاسوب وتقانة المعلومات"
+                          data-en="Faculty of Computer Science and Information Technology">
+                        كلية علوم الحاسوب وتقانة المعلومات
+                    </span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="#about" data-ar="عن الكلية" data-en="About">عن الكلية</a>
+                <a href="#programs" data-ar="البرامج الأكاديمية" data-en="Academic Programs">البرامج الأكاديمية</a>
+                <a href="#features" data-ar="مميزات الكلية" data-en="Why Us">مميزات الكلية</a>
+                <a href="#contact" class="nav-contact" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+            </nav>
+
+            <div class="settings-buttons">
+                <button type="button" class="settings-btn" id="languageButton">
+                    English
+                </button>
+
+                <button type="button" class="settings-btn" id="themeButton">
+                    ☀️ الوضع النهاري
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-inner">
+
+            <div class="hero-badge"
+                 data-ar="🎓 جامعة البطانة"
+                 data-en="🎓 Al-Battana University">
+                🎓 جامعة البطانة
+            </div>
+
+            <h1 data-ar="كلية علوم الحاسوب<br><span>وتقانة المعلومات</span>"
+                data-en="Faculty of Computer Science<br><span>and Information Technology</span>">
+                كلية علوم الحاسوب<br />
+                <span>وتقانة المعلومات</span>
+            </h1>
+
+            <p data-ar="نحو مستقبل رقمي واعد، نُعد جيلاً من المتخصصين في علوم الحاسوب وتقانات المعلومات، ونوفر بيئة أكاديمية تدعم المعرفة والإبداع والابتكار."
+               data-en="Towards a promising digital future, we prepare a generation of specialists in Computer Science and Information Technology, providing an academic environment that supports knowledge, creativity, and innovation.">
+                نحو مستقبل رقمي واعد، نُعد جيلاً من المتخصصين
+                في علوم الحاسوب وتقانات المعلومات، ونوفر بيئة
+                أكاديمية تدعم المعرفة والإبداع والابتكار.
+            </p>
+
+            <a href="#programs" class="main-btn"
+               data-ar="اكتشف برامجنا الأكاديمية ←"
+               data-en="Explore Our Academic Programs →">
+                اكتشف برامجنا الأكاديمية ←
+            </a>
+
+            <a href="#about" class="secondary-btn"
+               data-ar="تعرف على الكلية"
+               data-en="Discover Our Faculty">
+                تعرف على الكلية
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about-section" id="about">
+        <div class="container-custom">
+
+            <div class="section-heading">
+                <small data-ar="نبذة تعريفية" data-en="Introduction">نبذة تعريفية</small>
+
+                <h2 data-ar="عن الكلية" data-en="About the Faculty">
+                    عن الكلية
+                </h2>
+
+                <p data-ar="معرفة تصنع المستقبل وتقانة تقود التغيير"
+                   data-en="Knowledge shapes the future and technology drives change">
+                    معرفة تصنع المستقبل وتقانة تقود التغيير
+                </p>
+            </div>
+
+            <div class="about-box">
+                <p data-ar="تسعى كلية علوم الحاسوب وتقانة المعلومات بجامعة البطانة إلى تقديم تعليم أكاديمي متميز في مجالات علوم الحاسوب وتقانة المعلومات ونظم المعلومات. وتهدف إلى تأهيل الطلاب بالمعارف العلمية والمهارات العملية التي تمكنهم من مواكبة التطور التكنولوجي والمساهمة في بناء المجتمع وخدمة مؤسساته."
+                   data-en="The Faculty of Computer Science and Information Technology at Al-Battana University strives to provide distinguished academic education in Computer Science, Information Technology, and Information Systems. It aims to equip students with scientific knowledge and practical skills that enable them to keep pace with technological developments, contribute to community development, and serve its institutions.">
+                    تسعى كلية علوم الحاسوب وتقانة المعلومات بجامعة البطانة
+                    إلى تقديم تعليم أكاديمي متميز في مجالات علوم الحاسوب
+                    وتقانة المعلومات ونظم المعلومات. وتهدف إلى تأهيل
+                    الطلاب بالمعارف العلمية والمهارات العملية التي
+                    تمكنهم من مواكبة التطور التكنولوجي والمساهمة
+                    في بناء المجتمع وخدمة مؤسساته.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="section" id="programs">
+        <div class="container-custom">
+
+            <div class="section-heading">
+                <small data-ar="المسار الأكاديمي" data-en="Academic Path">
+                    المسار الأكاديمي
+                </small>
+
+                <h2 data-ar="برامجنا الأكاديمية" data-en="Our Academic Programs">
+                    برامجنا الأكاديمية
+                </h2>
+
+                <p data-ar="اختر تخصصك وانطلق نحو مستقبلك المهني"
+                   data-en="Choose your major and start building your professional future">
+                    اختر تخصصك وانطلق نحو مستقبلك المهني
+                </p>
+            </div>
+
+            <div class="program-grid">
+
+                <div class="program-card">
+                    <div class="program-icon">💻</div>
+
+                    <h3 data-ar="علوم الحاسوب" data-en="Computer Science">
+                        علوم الحاسوب
+                    </h3>
+
+                    <p data-ar="دراسة البرمجة والخوارزميات وهندسة البرمجيات والذكاء الاصطناعي وعلوم الحوسبة."
+                       data-en="Study programming, algorithms, software engineering, artificial intelligence, and computing sciences.">
+                        دراسة البرمجة والخوارزميات وهندسة البرمجيات
+                        والذكاء الاصطناعي وعلوم الحوسبة.
+                    </p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🖥️</div>
+
+                    <h3 data-ar="تقانة المعلومات" data-en="Information Technology">
+                        تقانة المعلومات
+                    </h3>
+
+                    <p data-ar="دراسة تقنيات المعلومات والشبكات وإدارة الأنظمة والبنية التحتية التقنية."
+                       data-en="Study information technologies, networks, systems administration, and technical infrastructure.">
+                        دراسة تقنيات المعلومات والشبكات وإدارة
+                        الأنظمة والبنية التحتية التقنية.
+                    </p>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🗄️</div>
+
+                    <h3 data-ar="نظم المعلومات" data-en="Information Systems">
+                        نظم المعلومات
+                    </h3>
+
+                    <p data-ar="دراسة قواعد البيانات وتحليل وتصميم نظم المعلومات وإدارتها."
+                       data-en="Study databases, information systems analysis, design, and management.">
+                        دراسة قواعد البيانات وتحليل وتصميم
+                        نظم المعلومات وإدارتها.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+        <div class="container-custom">
+
+            <div class="section-heading">
+                <small data-ar="بيئتنا التعليمية" data-en="Our Learning Environment">
+                    بيئتنا التعليمية
+                </small>
+
+                <h2 data-ar="لماذا كليتنا؟" data-en="Why Choose Our Faculty?">
+                    لماذا كليتنا؟
+                </h2>
+
+                <p data-ar="نؤمن بأن التعليم المتميز يبدأ من بيئة أكاديمية متكاملة"
+                   data-en="We believe that outstanding education begins with an integrated academic environment">
+                    نؤمن بأن التعليم المتميز يبدأ من بيئة أكاديمية متكاملة
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+
+                    <h3 data-ar="تعليم أكاديمي متميز" data-en="Distinguished Academic Education">
+                        تعليم أكاديمي متميز
+                    </h3>
+
+                    <p data-ar="برامج أكاديمية تهدف إلى بناء أساس علمي قوي لدى الطلاب."
+                       data-en="Academic programs designed to build a strong scientific foundation for students.">
+                        برامج أكاديمية تهدف إلى بناء أساس علمي
+                        قوي لدى الطلاب.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔬</div>
+
+                    <h3 data-ar="التطبيق العملي" data-en="Practical Application">
+                        التطبيق العملي
+                    </h3>
+
+                    <p data-ar="الاهتمام بالجانب التطبيقي وربط المعرفة النظرية بالواقع العملي."
+                       data-en="Emphasizing practical training and connecting theoretical knowledge with real-world applications.">
+                        الاهتمام بالجانب التطبيقي وربط المعرفة
+                        النظرية بالواقع العملي.
+                    </p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🚀</div>
+
+                    <h3 data-ar="الابتكار والتطوير" data-en="Innovation and Development">
+                        الابتكار والتطوير
+                    </h3>
+
+                    <p data-ar="تشجيع الإبداع والبحث العلمي ومواكبة التقنيات الحديثة."
+                       data-en="Encouraging creativity, scientific research, and keeping pace with modern technologies.">
+                        تشجيع الإبداع والبحث العلمي ومواكبة
+                        التقنيات الحديثة.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+        <div class="container-custom">
+
+            <h2 data-ar="نحو مستقبل تقني أفضل"
+                data-en="Towards a Better Technological Future">
+                نحو مستقبل تقني أفضل
+            </h2>
+
+            <p data-ar="اكتشف برامج الكلية وتعرف على الفرص الأكاديمية التي تنتظرك في جامعة البطانة."
+               data-en="Explore the faculty's programs and discover the academic opportunities waiting for you at Al-Battana University.">
+                اكتشف برامج الكلية وتعرف على الفرص الأكاديمية
+                التي تنتظرك في جامعة البطانة.
+            </p>
+
+            <a href="#programs" class="main-btn"
+               data-ar="استكشف التخصصات"
+               data-en="Explore Majors">
+                استكشف التخصصات
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <img src="@Url.Content("~/images/college-logo.jpg")"
+             alt="University Logo" />
+
+        <p data-ar="جامعة البطانة" data-en="Al-Battana University">
+            جامعة البطانة
+        </p>
+
+        <p data-ar="كلية علوم الحاسوب وتقانة المعلومات"
+           data-en="Faculty of Computer Science and Information Technology">
+            كلية علوم الحاسوب وتقانة المعلومات
+        </p>
+
+        <small data-ar="جميع الحقوق محفوظة © "
+               data-en="All Rights Reserved © ">
+            جميع الحقوق محفوظة ©
+        </small>
+
+        @DateTime.Now.Year
+
+    </footer>
+
+    <script>
+        // تطبيق اللغة
+        function applyLanguage(language) {
+
+            document.documentElement.lang = language;
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+                element.innerHTML =
+                    language === "ar"
+                        ? element.getAttribute("data-ar")
+                        : element.getAttribute("data-en");
+            });
+
+            const languageButton =
+                document.getElementById("languageButton");
+
+            languageButton.textContent =
+                language === "ar" ? "English" : "العربية";
+
+            localStorage.setItem("siteLanguage", language);
+        }
+
+        // تطبيق الوضع الليلي والنهاري
+        function applyTheme(theme) {
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            const themeButton =
+                document.getElementById("themeButton");
+
+            const language =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            if (theme === "dark") {
+                themeButton.textContent =
+                    language === "ar"
+                        ? "☀️ الوضع النهاري"
+                        : "☀️ Light Mode";
+            } else {
+                themeButton.textContent =
+                    language === "ar"
+                        ? "🌙 الوضع الليلي"
+                        : "🌙 Dark Mode";
+            }
+
+            localStorage.setItem("siteTheme", theme);
+        }
+
+        // زر اللغة
+        document.getElementById("languageButton")
+            .addEventListener("click", function () {
+
+                const currentLanguage =
+                    localStorage.getItem("siteLanguage") || "ar";
+
+                const newLanguage =
+                    currentLanguage === "ar" ? "en" : "ar";
+
+                applyLanguage(newLanguage);
+
+                applyTheme(
+                    localStorage.getItem("siteTheme") || "dark"
+                );
+            });
+
+        // زر الثيم
+        document.getElementById("themeButton")
+            .addEventListener("click", function () {
+
+                const currentTheme =
+                    localStorage.getItem("siteTheme") || "dark";
+
+                const newTheme =
+                    currentTheme === "dark" ? "light" : "dark";
+
+                applyTheme(newTheme);
+            });
+
+        // تحميل الإعدادات المحفوظة عند فتح الصفحة
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const savedLanguage =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            const savedTheme =
+                localStorage.getItem("siteTheme") || "dark";
+
+            applyLanguage(savedLanguage);
+            applyTheme(savedTheme);
+        });
+    </script>
+
+</body>
+</html>

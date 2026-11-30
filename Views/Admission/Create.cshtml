@@ -1,0 +1,285 @@
+
+@model AlBattanaUniversity.Models.AdmissionContent
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "إضافة بند للقبول والتسجيل";
+}
+
+<style>
+    .admission-create {
+        max-width: 850px;
+        margin: 45px auto;
+        padding: 30px;
+        background: var(--card-bg, #ffffff);
+        border: 1px solid var(--border-color, #e5eaf1);
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.06);
+        direction: rtl;
+    }
+
+    .form-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-heading h2 {
+        color: var(--text-color, #031b45);
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .form-heading p {
+        color: var(--muted-color, #78879a);
+        font-size: 14px;
+    }
+
+    .selected-section {
+        background: rgba(22,133,197,.10);
+        border-right: 4px solid #1685c5;
+        padding: 15px 18px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        color: var(--text-color, #031b45);
+        font-weight: 700;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--text-color, #031b45);
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid var(--border-color, #dce3ec);
+        border-radius: 10px;
+        background: var(--page-bg, #fff);
+        color: var(--text-color, #24344d);
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+    }
+
+    .form-control:focus {
+        border-color: #1685c5;
+        box-shadow: 0 0 0 3px rgba(22,133,197,.12);
+    }
+
+    textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+        line-height: 1.9;
+    }
+
+    .form-hint {
+        display: block;
+        color: var(--muted-color, #78879a);
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    .validation-message {
+        color: #dc3545;
+        font-size: 12px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .publish-options {
+        margin-bottom: 25px;
+    }
+
+    .publish-options-title {
+        display: block;
+        color: var(--text-color, #031b45);
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .publish-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px;
+        background: rgba(22,133,197,.08);
+        border: 1px solid var(--border-color, #e5eaf1);
+        border-radius: 10px;
+        color: var(--text-color, #031b45);
+        margin-bottom: 10px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .publish-option input {
+        width: 18px;
+        height: 18px;
+        accent-color: #1685c5;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-save, .btn-cancel {
+        padding: 13px 24px;
+        border: none;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .btn-save {
+        background: #1685c5;
+        color: white;
+        flex: 1;
+    }
+
+    .btn-save:hover {
+        background: #0c6399;
+    }
+
+    .btn-cancel {
+        background: #e8edf4;
+        color: #24344d;
+    }
+
+    @@media(max-width: 600px) {
+        .admission-create {
+            margin: 20px 12px;
+            padding: 20px;
+        }
+
+        .form-heading h2 {
+            font-size: 21px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="admission-create">
+
+    <div class="form-heading">
+        <h2>إضافة بند جديد</h2>
+        <p>أضيفي معلومة مستقلة إلى قسم القبول والتسجيل</p>
+    </div>
+
+    <form asp-controller="Admission"
+          asp-action="Create"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="SectionType" />
+
+        <div class="selected-section">
+            القسم المحدد:
+            @Model.SectionType
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Title">عنوان البند</label>
+
+            <input asp-for="Title"
+                   class="form-control"
+                   placeholder="مثال: استيفاء شروط التقديم" />
+
+            <span asp-validation-for="Title"
+                  class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Content">تفاصيل البند</label>
+
+            <textarea asp-for="Content"
+                      class="form-control"
+                      placeholder="اكتبي تفاصيل هذا البند هنا..."></textarea>
+
+            <span class="form-hint">
+                اكتبي معلومة واحدة فقط في كل سجل.
+            </span>
+
+            <span asp-validation-for="Content"
+                  class="validation-message"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DisplayOrder">ترتيب الظهور</label>
+
+            <input asp-for="DisplayOrder"
+                   type="number"
+                   min="0"
+                   class="form-control" />
+
+            <span class="form-hint">
+                استخدمي 1 للبند الأول، و2 للثاني، وهكذا.
+            </span>
+        </div>
+
+        <div class="publish-options">
+
+            <span class="publish-options-title">
+                طريقة حفظ البند
+            </span>
+
+            <label class="publish-option">
+                <input type="radio"
+                       asp-for="IsPublished"
+                       value="true"
+                       id="publishNow" />
+
+                <span>
+                    🚀 نشر الآن — تظهر المعلومة مباشرة للزوار.
+                </span>
+            </label>
+
+            <label class="publish-option">
+                <input type="radio"
+                       asp-for="IsPublished"
+                       value="false"
+                       id="saveDraft" />
+
+                <span>
+                    📝 حفظ كمسودة — تبقى المعلومة في لوحة الإدارة فقط.
+                </span>
+            </label>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn-save">
+                💾 حفظ البند
+            </button>
+
+            <a asp-controller="Admission"
+               asp-action="Index"
+               class="btn-cancel">
+                إلغاء
+            </a>
+
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

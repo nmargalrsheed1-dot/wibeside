@@ -1,0 +1,365 @@
+@model AlBattanaUniversity.Models.GalleryImage
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "إضافة صورة";
+}
+
+<div class="gallery-form-page" dir="rtl">
+
+    <div class="gallery-form-card">
+
+        <div class="form-header">
+            <div class="form-icon">📸</div>
+
+            <h2 data-ar="إضافة صورة جديدة"
+                data-en="Add New Image">
+                إضافة صورة جديدة
+            </h2>
+
+            <p data-ar="أضيفي صورة جديدة إلى معرض الكلية"
+               data-en="Add a new image to the college gallery">
+                أضيفي صورة جديدة إلى معرض الكلية
+            </p>
+        </div>
+
+        <form asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-errors"></div>
+
+            <div class="form-group">
+
+                <label asp-for="ImageTitle"
+                       data-ar="عنوان الصورة"
+                       data-en="Image Title">
+                    عنوان الصورة
+                </label>
+
+                <input asp-for="ImageTitle"
+                       placeholder="مثال: فعاليات الكلية"
+                       data-ar-placeholder="مثال: فعاليات الكلية"
+                       data-en-placeholder="Example: College Activities" />
+
+                <span asp-validation-for="ImageTitle"
+                      class="field-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="Description"
+                       data-ar="وصف الصورة"
+                       data-en="Image Description">
+                    وصف الصورة
+                </label>
+
+                <textarea asp-for="Description"
+                          rows="4"
+                          placeholder="اكتبي وصفاً مختصراً للصورة..."
+                          data-ar-placeholder="اكتبي وصفاً مختصراً للصورة..."
+                          data-en-placeholder="Write a short description of the image..."></textarea>
+
+                <span asp-validation-for="Description"
+                      class="field-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="imageFile"
+                       data-ar="اختيار الصورة"
+                       data-en="Choose Image">
+                    اختيار الصورة
+                </label>
+
+                <input type="file"
+                       name="imageFile"
+                       id="imageFile"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       required />
+
+                <small data-ar="الصيغ المسموحة JPG و PNG و WEBP، بحد أقصى 5 ميجابايت."
+                       data-en="Allowed formats: JPG, PNG and WEBP. Maximum size: 5 MB.">
+                    الصيغ المسموحة JPG و PNG و WEBP، بحد أقصى 5 ميجابايت.
+                </small>
+
+                <div class="image-preview">
+
+                    <img id="previewImage"
+                         src=""
+                         alt="معاينة الصورة"
+                         data-ar-alt="معاينة الصورة"
+                         data-en-alt="Image Preview"
+                         style="display:none;" />
+
+                </div>
+
+            </div>
+
+            <div class="form-group checkbox-group">
+
+                <input asp-for="IsActive" />
+
+                <label asp-for="IsActive"
+                       data-ar="نشر الصورة للزوار"
+                       data-en="Publish image for visitors">
+                    نشر الصورة للزوار
+                </label>
+
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit"
+                        class="save-btn"
+                        data-ar="حفظ الصورة"
+                        data-en="Save Image">
+                    حفظ الصورة
+                </button>
+
+                <a asp-action="Index"
+                   class="cancel-btn"
+                   data-ar="إلغاء"
+                   data-en="Cancel">
+                    إلغاء
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+    .gallery-form-page {
+        min-height: 100vh;
+        padding: 55px 18px;
+        background: var(--page-bg);
+        color: var(--text-color);
+    }
+
+    .gallery-form-card {
+        max-width: 650px;
+        margin: auto;
+        padding: 35px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        box-shadow: 0 10px 35px rgba(0,0,0,.08);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-icon {
+        font-size: 42px;
+        margin-bottom: 12px;
+    }
+
+    .form-header h2 {
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .form-header p {
+        color: var(--muted-color);
+        font-size: 14px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group > label {
+        display: block;
+        margin-bottom: 9px;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .form-group input:not([type="checkbox"]),
+    .form-group textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--page-bg);
+        color: var(--text-color);
+        outline: none;
+        font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #1685c5;
+    }
+
+    .form-group small {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted-color);
+        font-size: 12px;
+    }
+
+    .image-preview {
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    .image-preview img {
+        max-width: 100%;
+        max-height: 260px;
+        border-radius: 12px;
+        object-fit: contain;
+    }
+
+    .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .checkbox-group input {
+        width: 18px;
+        height: 18px;
+    }
+
+    .checkbox-group label {
+        margin: 0;
+    }
+
+    .form-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .save-btn,
+    .cancel-btn {
+        flex: 1;
+        text-align: center;
+        padding: 13px;
+        border: 0;
+        border-radius: 10px;
+        font-family: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+    .save-btn {
+        background: #1685c5;
+        color: white;
+    }
+
+    .save-btn:hover {
+        background: #08699f;
+        transform: translateY(-2px);
+    }
+
+    .cancel-btn {
+        background: var(--border-color);
+        color: var(--text-color);
+    }
+
+    .cancel-btn:hover {
+        opacity: .8;
+    }
+
+    .validation-errors,
+    .field-error {
+        color: #dc3545;
+        font-size: 12px;
+    }
+
+    @@media (max-width: 600px) {
+
+        .gallery-form-card {
+            padding: 23px 17px;
+        }
+
+        .form-buttons {
+            flex-direction: column;
+        }
+
+    }
+
+</style>
+
+<script>
+
+    // معاينة الصورة قبل رفعها
+    document.getElementById("imageFile").addEventListener("change", function (event) {
+
+        const file = event.target.files[0];
+        const preview = document.getElementById("previewImage");
+
+        if (file) {
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+
+        } else {
+
+            preview.src = "";
+            preview.style.display = "none";
+
+        }
+
+    });
+
+
+    // تحديث النصوص البديلة عند تغيير اللغة
+    function updateGalleryFormPlaceholders() {
+
+        const language =
+            document.documentElement.lang === "en" ? "en" : "ar";
+
+        document.querySelectorAll("[data-ar-placeholder]").forEach(element => {
+
+            element.placeholder =
+                element.getAttribute(`data-${language}-placeholder`);
+
+        });
+
+        document.querySelectorAll("[data-ar-alt]").forEach(element => {
+
+            element.alt =
+                element.getAttribute(`data-${language}-alt`);
+
+        });
+
+    }
+
+
+    // مراقبة تغيير اللغة من النظام الرئيسي
+    document.addEventListener("DOMContentLoaded", function () {
+
+        updateGalleryFormPlaceholders();
+
+        const observer = new MutationObserver(function () {
+
+            updateGalleryFormPlaceholders();
+
+        });
+
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["lang"]
+        });
+
+    });
+
+</script>

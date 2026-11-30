@@ -1,0 +1,347 @@
+
+@model IEnumerable<AlBattanaUniversity.Models.StaffCategory>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "الكوادر";
+
+    bool isAdmin =
+        User.Identity?.IsAuthenticated == true &&
+        User.IsInRole("Admin");
+
+    // توحيد كتابة أسماء الأقسام
+    string NormalizeName(string? name)
+    {
+        return (name ?? "")
+            .Trim()
+            .Replace("أ", "ا")
+            .Replace("إ", "ا")
+            .Replace("آ", "ا")
+            .Replace("ى", "ي")
+            .Replace("ة", "ه")
+            .Replace("ـ", "")
+            .Replace(" ", "")
+            .ToLowerInvariant();
+    }
+
+    // ترجمة أسماء الأقسام
+    string TranslateCategoryName(string? name)
+    {
+        string category = NormalizeName(name);
+
+        if (category.Contains("هيئةالتدريس") ||
+            category.Contains("اعضاءالتدريس") ||
+            category.Contains("التدريس"))
+            return "Faculty Members";
+
+        if (category.Contains("عامل") ||
+            category.Contains("عمال"))
+            return "Workers";
+
+        if (category.Contains("تقني") ||
+            category.Contains("فني"))
+            return "Technicians";
+
+        if (category.Contains("موظف") ||
+            category.Contains("اداري"))
+            return "Administrative Staff";
+
+        return name ?? "";
+    }
+
+    // ترجمة أوصاف الأقسام
+    string TranslateCategoryDescription(string? name)
+    {
+        string category = NormalizeName(name);
+
+        if (category.Contains("هيئةالتدريس") ||
+            category.Contains("اعضاءالتدريس") ||
+            category.Contains("التدريس"))
+            return "Academic Teaching Staff";
+
+        if (category.Contains("عامل") ||
+            category.Contains("عمال"))
+            return "Faculty Services Team";
+
+        if (category.Contains("تقني") ||
+            category.Contains("فني"))
+            return "Technical Support Team";
+
+        if (category.Contains("موظف") ||
+            category.Contains("اداري"))
+            return "Administrative Staff Team";
+
+        return "Learn more about this category";
+    }
+}
+
+<style>
+    .staff-page {
+        min-height: 75vh;
+        padding-bottom: 40px;
+        background: var(--page-bg);
+        color: var(--text-color);
+        transition: background .3s, color .3s;
+    }
+
+    .staff-hero {
+        background: linear-gradient(120deg, #031b45, #12518a);
+        color: white;
+        text-align: center;
+        padding: 65px 20px;
+    }
+
+    .staff-hero h1 {
+        font-size: 34px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        color: white;
+    }
+
+    .staff-hero p {
+        color: #dceaff;
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .staff-container {
+        max-width: 1150px;
+        margin: 45px auto;
+        padding: 0 20px;
+    }
+
+    .admin-actions {
+        display: flex;
+        justify-content: flex-start;
+        margin-bottom: 30px;
+    }
+
+    .add-button {
+        display: inline-block;
+        background: #1685c5;
+        color: white;
+        text-decoration: none;
+        padding: 13px 25px;
+        border-radius: 9px;
+        font-size: 15px;
+        font-weight: 700;
+        transition: .3s;
+        box-shadow: 0 5px 15px #1685c530;
+    }
+
+    .add-button:hover {
+        background: #0d659c;
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    .staff-section-title {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .staff-section-title h2 {
+        font-size: 27px;
+        color: var(--text-color);
+        margin-bottom: 8px;
+    }
+
+    .staff-section-title p {
+        color: var(--muted-color);
+    }
+
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 25px;
+    }
+
+    .category-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        height: 100%;
+    }
+
+    .category-card {
+        height: 100%;
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 32px 22px;
+        text-align: center;
+        box-shadow: 0 5px 22px rgba(23,55,94,.08);
+        border: 1px solid var(--border-color);
+        transition: .3s;
+    }
+
+    .category-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 30px rgba(23,55,94,.15);
+        border-color: var(--accent);
+    }
+
+    .category-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: rgba(22,133,197,.13);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 34px;
+        margin: 0 auto 20px;
+    }
+
+    .category-card h3 {
+        color: var(--text-color);
+        font-size: 19px;
+        margin-bottom: 10px;
+        font-weight: 800;
+    }
+
+    .category-card p {
+        color: var(--muted-color);
+        font-size: 14px;
+        line-height: 1.9;
+        min-height: 50px;
+    }
+
+    .count {
+        display: inline-block;
+        margin-top: 17px;
+        background: rgba(22,133,197,.13);
+        color: var(--accent);
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    @@media (max-width: 600px) {
+        .staff-hero h1 {
+            font-size: 25px;
+        }
+
+        .staff-container {
+            margin: 35px auto;
+        }
+
+        .admin-actions {
+            justify-content: center;
+        }
+
+        .add-button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="staff-page">
+
+    <!-- الواجهة الرئيسية -->
+    <section class="staff-hero">
+
+        <h1 data-ar="كوادر الكلية"
+            data-en="Faculty Staff">
+            كوادر الكلية
+        </h1>
+
+        <p data-ar="تعرف على الكوادر الأكاديمية والإدارية والفنية بكلية علوم الحاسوب وتقنية المعلومات"
+           data-en="Meet the academic, administrative, and technical staff of the Faculty of Computer Science and Information Technology">
+            تعرف على الكوادر الأكاديمية والإدارية والفنية
+            بكلية علوم الحاسوب وتقنية المعلومات
+        </p>
+
+    </section>
+
+    <main class="staff-container">
+
+        @if (isAdmin)
+        {
+            <div class="admin-actions">
+
+                <a asp-controller="Staff"
+                   asp-action="Create"
+                   class="add-button"
+                   data-ar="＋ إضافة عضو جديد"
+                   data-en="＋ Add New Member">
+
+                    ＋ إضافة عضو جديد
+
+                </a>
+
+            </div>
+        }
+
+        <!-- عنوان الأقسام -->
+        <div class="staff-section-title">
+
+            <h2 data-ar="أقسام الكوادر"
+                data-en="Staff Categories">
+                أقسام الكوادر
+            </h2>
+
+            <p data-ar="اختر الفئة للتعرف على أفرادها ومعلوماتهم"
+               data-en="Choose a category to explore its members and information">
+                اختر الفئة للتعرف على أفرادها ومعلوماتهم
+            </p>
+
+        </div>
+
+        <!-- بطاقات الأقسام -->
+        <div class="categories">
+
+            @foreach (var category in Model)
+            {
+                var arabicDescription =
+                    string.IsNullOrWhiteSpace(category.Description)
+                    ? "تعرف على أفراد هذه الفئة"
+                    : category.Description;
+
+                var englishName =
+                    TranslateCategoryName(category.CategoryName);
+
+                var englishDescription =
+                    TranslateCategoryDescription(category.CategoryName);
+
+                <a asp-controller="Staff"
+                   asp-action="Members"
+                   asp-route-id="@category.CategoryID"
+                   class="category-link">
+
+                    <div class="category-card">
+
+                        <div class="category-icon">
+                            @(string.IsNullOrEmpty(category.Icon)
+                                ? "👥"
+                                : category.Icon)
+                        </div>
+
+                        <h3 data-ar="@category.CategoryName"
+                            data-en="@englishName">
+                            @category.CategoryName
+                        </h3>
+
+                        <p data-ar="@arabicDescription"
+                           data-en="@englishDescription">
+                            @arabicDescription
+                        </p>
+
+                        <span class="count"
+                              data-ar="@($"{category.StaffMembers.Count} عضو")"
+                              data-en="@($"{category.StaffMembers.Count} members")">
+
+                            @category.StaffMembers.Count عضو
+
+                        </span>
+
+                    </div>
+
+                </a>
+            }
+
+        </div>
+
+    </main>
+
+</div>

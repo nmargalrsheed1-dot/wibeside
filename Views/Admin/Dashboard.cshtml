@@ -1,0 +1,705 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "لوحة تحكم المدير";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم المدير | جامعة البطانة</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <style>
+        :root {
+            --page-bg: #f3f6fb;
+            --card-bg: #ffffff;
+            --text-color: #24344d;
+            --heading-color: #031b45;
+            --muted-color: #718096;
+            --border-color: #e8edf4;
+            --accent: #1685c5;
+            --sidebar-bg: #031b45;
+            --sidebar-text: #e6effb;
+            --notice-bg: #eaf3fb;
+            --notice-text: #17436d;
+            --badge-bg: #eaf3fb;
+            --badge-text: #07518b;
+        }
+
+        html[data-theme="dark"] {
+            --page-bg: #030617;
+            --card-bg: #080d21;
+            --text-color: #e6edf8;
+            --heading-color: #ffffff;
+            --muted-color: #9aaac2;
+            --border-color: rgba(255,255,255,.10);
+            --accent: #1685c5;
+            --sidebar-bg: #02040f;
+            --sidebar-text: #e6effb;
+            --notice-bg: #0b2545;
+            --notice-text: #c8e1f7;
+            --badge-bg: #102d50;
+            --badge-text: #8bcaff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--page-bg);
+            color: var(--text-color);
+            transition: background .3s ease, color .3s ease;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 25px 18px;
+            overflow-y: auto;
+            transition: .3s;
+        }
+
+        .brand {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .brand img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .brand h2 {
+            font-size: 18px;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #b8cce5;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            color: #8fa9ca;
+            font-size: 12px;
+            margin: 28px 12px 12px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .menu-item.active,
+        .menu-item:hover {
+            background: #12518a;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-right: 260px;
+            padding: 30px;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            background: var(--card-bg);
+            padding: 18px 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            color: var(--heading-color);
+            font-size: 22px;
+        }
+
+        .welcome {
+            color: var(--muted-color);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* SETTINGS BUTTONS */
+
+        .settings-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .setting-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            background: var(--page-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .setting-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* CARDS */
+
+        .section-heading {
+            color: var(--heading-color);
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 3px 15px rgba(0,0,0,.03);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,.07);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--badge-bg);
+            border-radius: 12px;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--heading-color);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--muted-color);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 17px;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            color: var(--heading-color);
+        }
+
+        /* NOTICE */
+
+        .notice {
+            margin-top: 30px;
+            padding: 22px;
+            background: var(--notice-bg);
+            border-inline-start: 4px solid var(--accent);
+            border-radius: 10px;
+            color: var(--notice-text);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* LOGOUT */
+
+        .logout-form {
+            margin-top: 30px;
+        }
+
+        .logout-button {
+            width: 100%;
+            padding: 12px;
+            background: #a92e3b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #85212d;
+        }
+
+        /* LTR SUPPORT */
+
+        html[dir="ltr"] .sidebar {
+            right: auto;
+            left: 0;
+        }
+
+        html[dir="ltr"] .main {
+            margin-right: 0;
+            margin-left: 260px;
+        }
+
+        /* RESPONSIVE */
+
+        @@media (max-width: 800px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-right: 0;
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            html[dir="ltr"] .main {
+                margin-left: 0;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .topbar {
+                padding: 16px;
+            }
+
+            .topbar h1 {
+                font-size: 19px;
+            }
+
+            .topbar-left {
+                width: 100%;
+            }
+
+            .settings-controls {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="/images/college-logo.jpg" alt="شعار الكلية" />
+
+            <h2 data-ar="جامعة البطانة"
+                data-en="Al-Battana University">
+                جامعة البطانة
+            </h2>
+
+            <p data-ar="كلية علوم الحاسوب وتقنية المعلومات"
+               data-en="Faculty of Computer Science and IT">
+                كلية علوم الحاسوب وتقنية المعلومات
+            </p>
+        </div>
+
+        <div class="menu-title"
+             data-ar="القائمة الرئيسية"
+             data-en="Main Menu">
+            القائمة الرئيسية
+        </div>
+
+        <a href="/Admin/Dashboard" class="menu-item active">
+            🏠 <span data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</span>
+        </a>
+
+        <a href="/Staff/Index" class="menu-item">
+            👥 <span data-ar="إدارة الكادر" data-en="Staff Management">إدارة الكادر</span>
+        </a>
+
+        <a href="/StudentProjects/Index" class="menu-item">
+            📁 <span data-ar="مشاريع الطلاب" data-en="Student Projects">مشاريع الطلاب</span>
+        </a>
+
+        <a href="/Gallery/Index" class="menu-item">
+            🖼️ <span data-ar="معرض الصور" data-en="Photo Gallery">معرض الصور</span>
+        </a>
+
+        <a href="/News/Index" class="menu-item">
+            📰 <span data-ar="الأخبار والإعلانات" data-en="News and Announcements">الأخبار والإعلانات</span>
+        </a>
+
+        <a href="/Admission/Index" class="menu-item">
+            🎓 <span data-ar="القبول والتسجيل" data-en="Admission">القبول والتسجيل</span>
+        </a>
+
+        <div class="menu-title"
+             data-ar="الحساب"
+             data-en="Account">
+            الحساب
+        </div>
+
+        <form method="post" action="/Admin/Logout" class="logout-form">
+            @Html.AntiForgeryToken()
+
+            <button type="submit" class="logout-button">
+                ↪ <span data-ar="تسجيل الخروج" data-en="Logout">تسجيل الخروج</span>
+            </button>
+        </form>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1 data-ar="لوحة تحكم المدير"
+                    data-en="Admin Dashboard">
+                    لوحة تحكم المدير
+                </h1>
+
+                <p class="welcome"
+                   data-ar="مرحباً بك في نظام إدارة موقع الكلية"
+                   data-en="Welcome to the College Website Management System">
+                    مرحباً بك في نظام إدارة موقع الكلية
+                </p>
+            </div>
+
+            <div class="topbar-left">
+
+                <div class="settings-controls">
+
+                    <!-- LANGUAGE -->
+
+                    <button type="button"
+                            class="setting-btn"
+                            id="languageToggle"
+                            onclick="toggleLanguage()">
+                        English
+                    </button>
+
+                    <!-- THEME -->
+
+                    <button type="button"
+                            class="setting-btn"
+                            id="themeToggle"
+                            onclick="toggleTheme()"
+                            aria-label="تغيير المظهر">
+                        <i class="fas fa-sun"></i>
+                    </button>
+
+                </div>
+
+                <div class="admin-badge">
+                    🛡️
+                    <span data-ar="المدير:"
+                          data-en="Admin:">
+                        المدير:
+                    </span>
+                    @User.Identity?.Name
+                </div>
+
+            </div>
+
+        </header>
+
+        <h2 class="section-heading"
+            data-ar="مرحباً بك في لوحة الإدارة"
+            data-en="Welcome to the Administration Dashboard">
+            مرحباً بك في لوحة الإدارة
+        </h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+
+                <h3 data-ar="إدارة الكادر"
+                    data-en="Staff Management">
+                    إدارة الكادر
+                </h3>
+
+                <p data-ar="عرض وإدارة أعضاء هيئة التدريس والموظفين والتقنيين والعمال."
+                   data-en="View and manage faculty members, employees, technicians and workers.">
+                    عرض وإدارة أعضاء هيئة التدريس والموظفين والتقنيين والعمال.
+                </p>
+
+                <a href="/Staff/Index"
+                   data-ar="الانتقال إلى إدارة الكادر ←"
+                   data-en="Go to Staff Management ←">
+                    الانتقال إلى إدارة الكادر ←
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📁</div>
+
+                <h3 data-ar="مشاريع الطلاب"
+                    data-en="Student Projects">
+                    مشاريع الطلاب
+                </h3>
+
+                <p data-ar="إضافة وعرض وتعديل وحذف مشاريع طلاب كلية علوم الحاسوب وتقنية المعلومات."
+                   data-en="Add, view, edit and delete projects by Computer Science and IT students.">
+                    إضافة وعرض وتعديل وحذف مشاريع طلاب كلية علوم الحاسوب وتقنية المعلومات.
+                </p>
+
+                <a href="/StudentProjects/Index"
+                   data-ar="الانتقال إلى إدارة المشاريع ←"
+                   data-en="Go to Projects Management ←">
+                    الانتقال إلى إدارة المشاريع ←
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🖼️</div>
+
+                <h3 data-ar="معرض الصور"
+                    data-en="Photo Gallery">
+                    معرض الصور
+                </h3>
+
+                <p data-ar="إضافة الصور وعرضها وتعديلها واستبدالها وحذفها من معرض الكلية."
+                   data-en="Add, view, edit, replace and delete photos in the college gallery.">
+                    إضافة الصور وعرضها وتعديلها واستبدالها وحذفها من معرض الكلية.
+                </p>
+
+                <a href="/Gallery/Index"
+                   data-ar="الانتقال إلى معرض الصور ←"
+                   data-en="Go to Photo Gallery ←">
+                    الانتقال إلى معرض الصور ←
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📰</div>
+
+                <h3 data-ar="الأخبار والإعلانات"
+                    data-en="News and Announcements">
+                    الأخبار والإعلانات
+                </h3>
+
+                <p data-ar="إضافة الأخبار والإعلانات ونشرها وتعديلها وحذفها وإدارة الصور المرفقة بها."
+                   data-en="Add, publish, edit and delete news and announcements, and manage their attached images.">
+                    إضافة الأخبار والإعلانات ونشرها وتعديلها وحذفها وإدارة الصور المرفقة بها.
+                </p>
+
+                <a href="/News/Index"
+                   data-ar="الانتقال إلى الأخبار والإعلانات ←"
+                   data-en="Go to News and Announcements ←">
+                    الانتقال إلى الأخبار والإعلانات ←
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎓</div>
+
+                <h3 data-ar="القبول والتسجيل"
+                    data-en="Admission and Registration">
+                    القبول والتسجيل
+                </h3>
+
+                <p data-ar="إدارة شروط القبول والأوراق المطلوبة وإجراءات التسجيل واللوائح الأكاديمية ومواعيد القبول."
+                   data-en="Manage admission requirements, required documents, registration procedures, academic regulations and admission dates.">
+                    إدارة شروط القبول والأوراق المطلوبة وإجراءات التسجيل واللوائح الأكاديمية ومواعيد القبول.
+                </p>
+
+                <a href="/Admission/Create"
+                   data-ar="إضافة معلومات القبول والتسجيل ←"
+                   data-en="Add Admission Information ←">
+                    إضافة معلومات القبول والتسجيل ←
+                </a>
+            </div>
+
+        </section>
+
+        <div class="notice">
+
+            <strong data-ar="ملاحظة:"
+                    data-en="Note:">
+                ملاحظة:
+            </strong>
+
+            <span data-ar="من خلال هذه اللوحة يمكنك إدارة الكادر ومشاريع الطلاب ومعرض الصور والأخبار والإعلانات ومعلومات القبول والتسجيل."
+                  data-en="Through this dashboard, you can manage staff, student projects, the photo gallery, news, announcements and admission information.">
+                من خلال هذه اللوحة يمكنك إدارة الكادر ومشاريع الطلاب
+                ومعرض الصور والأخبار والإعلانات ومعلومات القبول والتسجيل.
+            </span>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // APPLY LANGUAGE
+
+        function applyLanguage(language) {
+
+            document.documentElement.lang = language;
+
+            document.documentElement.dir =
+                language === "ar" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+
+                element.textContent =
+                    language === "ar"
+                        ? element.getAttribute("data-ar")
+                        : element.getAttribute("data-en");
+
+            });
+
+            document.getElementById("languageToggle").textContent =
+                language === "ar" ? "English" : "العربية";
+
+            localStorage.setItem("siteLanguage", language);
+        }
+
+        // TOGGLE LANGUAGE
+
+        function toggleLanguage() {
+
+            const currentLanguage =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            const newLanguage =
+                currentLanguage === "ar" ? "en" : "ar";
+
+            applyLanguage(newLanguage);
+        }
+
+        // APPLY THEME
+
+        function applyTheme(theme) {
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            const themeIcon = document.querySelector("#themeToggle i");
+
+            if (themeIcon) {
+                themeIcon.className =
+                    theme === "dark" ? "fas fa-sun" : "fas fa-moon";
+            }
+
+            localStorage.setItem("siteTheme", theme);
+        }
+
+        // TOGGLE THEME
+
+        function toggleTheme() {
+
+            const currentTheme =
+                localStorage.getItem("siteTheme") || "dark";
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+        }
+
+        // RESTORE SAVED SETTINGS
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const savedLanguage =
+                localStorage.getItem("siteLanguage") || "ar";
+
+            const savedTheme =
+                localStorage.getItem("siteTheme") || "dark";
+
+            applyLanguage(savedLanguage);
+            applyTheme(savedTheme);
+
+        });
+
+    </script>
+
+</body>
+</html>

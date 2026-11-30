@@ -1,0 +1,225 @@
+
+@model IEnumerable<AlBattanaUniversity.Models.AcademicProgram>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البرامج الأكاديمية | كلية علوم الحاسوب</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background: #EAF1FA;
+            color: #031B45;
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            background: #031B45;
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #d6e5f7;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 12px;
+        }
+
+        .add-button {
+            background: #1685C5;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: right;
+            border-bottom: 1px solid #e5eaf1;
+        }
+
+        th {
+            background: #f0f5fb;
+            color: #031B45;
+        }
+
+        .status {
+            color: #16804a;
+            font-weight: bold;
+        }
+
+        .inactive {
+            color: #b45309;
+        }
+
+        .edit, .delete {
+            padding: 8px 13px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .edit {
+            background: #e3f2fd;
+            color: #12669a;
+        }
+
+        .delete {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        @@media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 22px;
+            }
+
+            .actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .add-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>البرامج الأكاديمية</h1>
+            <p>كلية علوم الحاسوب وتقنية المعلومات - جامعة البطانة</p>
+        </div>
+
+        <div class="actions">
+            <h2>قائمة البرامج</h2>
+
+            <a href="@Url.Action("Create", "AcademicPrograms")"
+               class="add-button">
+                ＋ إضافة برنامج جديد
+            </a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>البرنامج</th>
+                        <th>الدرجة العلمية</th>
+                        <th>مدة الدراسة</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var program in Model)
+                        {
+                            <tr>
+                                <td>@program.ProgramName</td>
+                                <td>@program.Degree</td>
+                                <td>@program.ProgramDuration</td>
+                                <td>
+                                    @if (program.IsActive)
+                                    {
+                                        <span class="status">نشط</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status inactive">غير نشط</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="@Url.Action("Edit", new { id = program.ProgramID })"
+                                       class="edit">تعديل</a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@program.ProgramID"
+                                          method="post"
+                                          style="display:inline"
+                                          onsubmit="return confirm('هل أنت متأكد من حذف هذا البرنامج؟');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="delete">
+                                            حذف
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="empty">
+                                لا توجد برامج أكاديمية مضافة حالياً.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
